@@ -43,7 +43,7 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:11px}
 .brand svg{width:30px;height:30px;flex:none}
 .brand b{font-weight:850;font-stretch:125%;letter-spacing:.05em;font-size:19px}
-.nav{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+.nav{display:flex;gap:26px;font-size:14px;color:var(--mute);white-space:nowrap}
 .nav a:hover{color:var(--text)}
 .top .r{margin-left:auto;display:flex;align-items:center;gap:14px}
 .lamp{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--mute);white-space:nowrap}
@@ -81,7 +81,8 @@ h1 .q{color:var(--quack)}
 .c-REAL i{background:var(--real)} .c-PARTIAL i{background:var(--partial)} .c-QUACKERY i{background:var(--quack)}
 
 /* lab report */
-.report{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.report{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;container-type:inline-size}
+@container (max-width:540px){.verdict{flex-direction:column;align-items:flex-start;gap:12px}}
 .rp-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .av{width:36px;height:36px;border-radius:10px;background:#1C3F35;display:grid;place-items:center;font-weight:800;font-size:11px;font-stretch:125%;overflow:hidden;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -274,6 +275,14 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
 .modal .act button,.modal .act a{border:1px solid var(--line2);background:none;border-radius:10px;padding:10px 14px;font-size:14px}
 .modal .act .pri{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:650}
 
+@media (max-width:1240px){
+  .lamp{display:none}
+}
+@media (max-width:1080px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr;gap:32px;min-height:0}
+  .hero>section{max-width:720px}
+}
 @media (max-width:1100px){
   .row{grid-template-columns:minmax(0,2fr) 110px 120px 90px 70px}
   .row>:nth-child(5),.row>:nth-child(6){display:none}

@@ -185,7 +185,8 @@ const GH_SKIP = new Set(['solana-labs', 'solana-foundation', 'anza-xyz', 'metapl
 /** Pull GitHub owners/repos out of a list of URLs or a block of text. */
 export function repoLinks(input) {
   const s = Array.isArray(input) ? input.join(' ') : String(input || '')
-  const re = /github\.com\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?:\/([A-Za-z0-9._-]{1,100}))?/g
+  // owner must end at a slash, a quote, whitespace or the end, so github.com/manifest.json is not an owner
+  const re = /github\.com\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?:\/([A-Za-z0-9._-]{1,100}))?(?=[\/\s"'`?#)\]<>,;|\\]|$)/g
   const seen = new Map()
   let m
   while ((m = re.exec(s))) {
@@ -392,7 +393,7 @@ function headline(v, sig, input, top) {
   if (v === 'REAL') return 'Names real schemes, ships code that uses them' + (sig.chain.s === 'ok' ? ', and points to something live on Solana.' : '.')
   if (v === 'QUACKERY') {
     if (!input.hasSite) return 'Quantum in the name. No site, no scheme, no code that QUACK could find.'
-    if (top && top[1].n) return `Says “${top[0]}”, names no scheme, and ${sig.code.s === 'bad' ? 'links no code.' : 'its code has no post-quantum crypto in it.'}`
+    if (top && sig.buzz.s === 'bad') return `Says “${top[0]}”, names no scheme, and ${sig.code.s === 'bad' ? 'links no code.' : 'its code has no post-quantum crypto in it.'}`
     return 'Names no post-quantum scheme and links no code that uses one.'
   }
   const named = sig.schemes.s !== 'bad'

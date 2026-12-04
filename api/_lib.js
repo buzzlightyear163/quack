@@ -312,6 +312,11 @@ const KNOWN = new Set([
   'Stake11111111111111111111111111111111111111', 'Vote111111111111111111111111111111111111111', 'AddressLookupTab1e1111111111111111111111111',
   'dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN', 'LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo', 'whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc',
   'Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB', 'cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG', 'Sysvar1nstructions1111111111111111111111111',
+  'dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH', 'PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY', 'opnb2LAfJYbRMAHHvqjCwQxanZn7ReEHp1k81EohpZb',
+  'srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX', '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM', 'whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc',
+  'SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf', 'SMPLecH534NA9acpos4G6x7uf3LWbCAwZQE9e8ZekMu', 'compr6CUsB5m2jS4Y3831ztGSTnDpnKJTKS95d64XVq',
+  'SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7', 'cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK', 'noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV',
+  'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY', 'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d', 'TSWAPaqyCSx2KABk68Shruf4rp7CxcNi8hAsbdwmHbN',
 ])
 
 export function addresses(texts, exclude = []) {
@@ -392,16 +397,17 @@ export async function read({ ca, url }, opts = {}) {
   // so those only count when the owner or repo name shares a word with the site, the coin's name or ticker.
   const linkBag = [...websites, ...socials, out.coin?.description || '', ...(site?.links || []), site?.ok ? site.text + ' ' + site.docsText : '']
   if (meta?.json) linkBag.push(JSON.stringify(meta.json).slice(0, 20000))
-  if (url && /github\.com/i.test(url)) linkBag.unshift(url)
+  const ghInput = url && /^https?:\/\/(www\.)?github\.com\//i.test(url)
   const words = [site?.host?.replace(/^www\./, '').split('.')[0], out.coin?.symbol, ...(out.coin?.name || '').split(/\s+/)]
     .filter((w) => w && w.length >= 3).map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter((w) => w.length >= 3 && !/^(the|coin|token|quantum|post|resistant|proof|solana|sol)$/.test(w))
   const fromCode = site?.ok ? repoLinks(site.codeText.slice(0, 3_000_000)).filter((l) => words.some((w) => (l.owner + ' ' + (l.repo || '')).toLowerCase().includes(w))) : []
   const seen = new Set()
-  out.repos = [...repoLinks(linkBag), ...fromCode].filter((l) => { const k = (l.owner + '/' + (l.repo || '')).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true }).slice(0, 4)
+  out.repos = (ghInput ? repoLinks([url]) : [...repoLinks(linkBag), ...fromCode]).filter((l) => { const k = (l.owner + '/' + (l.repo || '')).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true }).slice(0, 4)
   // Does the site mention this coin at all? A meme can link a real project's site.
   out.siteLinked = ca && site && site.ok ? [site.final, site.url, site.text, site.docsText, site.codeText, ...(site.links || [])].some((t) => (t || '').includes(ca)) : null
 
-  const addrs = site?.ok ? addresses([site.text, site.docsText, site.codeText.slice(0, 3_000_000)], [ca].filter(Boolean)) : []
+  // Only addresses a human can read on the site or its docs. JS bundles are full of other apps' program IDs.
+  const addrs = site?.ok && !ghInput ? addresses([site.text, site.docsText], [ca].filter(Boolean)) : []
   out.chain = { programs: await programs(addrs), attestation: attestation(meta?.json), claims: out.scan.chainClaims, scanned: addrs.length }
   return out
 }
