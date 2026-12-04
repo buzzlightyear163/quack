@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/today.js": { "maxDuration": 60 },
+    "api/check.js": { "maxDuration": 30 },
+    "api/code.js": { "maxDuration": 20 }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "quack",
+  "private": true,
+  "type": "module",
+  "description": "QUACK: quantum tech, or quantum quackery? Static site + Vercel functions in api/. No build."
+}
