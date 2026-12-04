@@ -80,18 +80,14 @@ CA: [CA]
 This is the only one.
 ```
 
-## Efter launch
+## Postordning
 
-**1. Första timmarna – CA och kärnan** (~200 tecken, CA:n syns utan "Show more")
-```text
-Paste any quantum coin, get REAL, PARTIAL or QUACKERY. QUACK reads the site, the GitHub and Solana so you don't have to.
+1. Launch-inlägget (ovan), fäst.
+2. Svar 1 under det: CA:n.
+3. Dag 1–2: how it works (checked today och quack line).
+4. När coinen får mycket uppmärksamhet: tag-uppdateringen.
 
-$QUACK
-CA: [CA]
-quackcheck.fun
-```
-
-**2. Dag 1–2 – djupdykning: checked today och the quack line** (~620 tecken). Bifoga en skärmdump av quack line och tabellen.
+**Dag 1–2 – how it works** (~620 tecken). Bifoga en skärmdump av quack line.
 ```text
 Every quantum coin launched on Solana today, already checked.
 
@@ -108,7 +104,39 @@ Click a dot or a row and the full lab report opens: which schemes it names, when
 Try it: filter the list to Real and see who's left.
 ```
 
-**3. Dag 2–3 – milstolpe och narrativet** (~460 tecken). Fyll i eller stryk raden med siffror.
+**När coinen får uppmärksamhet – tag-uppdateringen** (~950 tecken, vecket efter "…REAL, PARTIAL or QUACKERY."). Byt @QuackCheck om kontot får ett annat handle. Tag-funktionen är inte byggd än, så inlägget säger "next" och villkoret står med.
+```text
+Next for QUACK: tag us, get the verdict.
+
+See a quantum coin shilled on your timeline? Reply @QuackCheck under the post. QUACK reads the coin's site, its GitHub and Solana, and answers right in the thread: REAL, PARTIAL or QUACKERY.
+
+If $QUACK keeps getting this kind of attention, that's the update we ship next.
+
+How it will work:
+→ tag @QuackCheck under any coin's post, or under a project's own announcement
+→ QUACK pulls the CA or the site link out of the post
+→ runs the same five signals as quackcheck.fun: schemes named, code, in the code, on-chain, buzzwords
+→ replies with the verdict, the Quack score (an estimate) and a link to the full lab report
+
+No copy-paste, no switching tabs. The check comes to the post.
+
+The engine is already live on quackcheck.fun. The bot is the next layer on top of it, and the realest-quantum board and badge come after.
+
+Quantum tech, or quantum quackery? Soon you can ask under the post.
+```
+
+## Extra (om du vill)
+
+**CA-inlägg för de första timmarna** (~200 tecken)
+```text
+Paste any quantum coin, get REAL, PARTIAL or QUACKERY. QUACK reads the site, the GitHub and Solana so you don't have to.
+
+$QUACK
+CA: [CA]
+quackcheck.fun
+```
+
+**Milstolpe och narrativet** (~460 tecken)
 ```text
 [X] holders · [X] quantum coins checked so far.
 
@@ -119,4 +147,4 @@ NIST published its first post-quantum standards in 2024. ML-DSA is FIPS 204. SLH
 That's the whole idea behind QUACK: names, code and chain on one side, hype on the other. Quantum tech, or quantum quackery.
 ```
 
-Medvetet utelämnat: topplistan "realest quantum coins" och badgen nämns bara som "next" i launch-inlägget, eftersom de inte är byggda än. Inga coins nämns vid namn som quackery i inläggen.
+Medvetet utelämnat: inga coins nämns vid namn som quackery. Tag-funktionen, topplistan och badgen står som "next" både här och på sajten.
