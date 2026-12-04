@@ -77,7 +77,7 @@ function norm(m, s) {
   if (s.id === 'mldsa' && /DILITHIUM/.test(t)) return t.replace('CRYSTALS-', '').replace('DILITHIUM', 'Dilithium')
   if (s.id === 'mlkem' && /KYBER/.test(t)) return t.replace('KYBER', 'Kyber')
   if (s.id === 'slhdsa') return /SPHINCS/.test(t) ? 'SPHINCS+' : t.replace(/(\d)([SF])$/, (_, d, x) => d + x.toLowerCase())
-  if (s.id === 'other') return t.charAt(0) + t.slice(1).toLowerCase()
+  if (s.id === 'other') return /MCELIECE/.test(t) ? 'McEliece' : /FRODO/.test(t) ? 'FrodoKEM' : t
   return t
 }
 

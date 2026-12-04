@@ -826,19 +826,27 @@ async function openCard() {
 let today = null, filter = 'ALL', showAll = false
 async function loadToday() {
   let d = null, live = true
+  // Show the last snapshot at once, then swap in the live scan when it lands.
+  if (!today && SNAPSHOT.coins.length) {
+    today = { ...SNAPSHOT, live: false }
+    paintToday(SNAPSHOT, false, true)
+  }
   try {
     const res = await fetch('/api/today')
     d = await res.json()
     if (!res.ok || !Array.isArray(d.coins)) throw new Error()
   } catch { d = SNAPSHOT; live = false }
   today = { ...d, live }
+  paintToday(d, live, false)
+}
+function paintToday(d, live, pending) {
   const lamp = $('#lamp')
   lamp.className = 'lamp mono ' + (live ? 'live' : 'snap')
-  lamp.querySelector('span').textContent = live ? `live · ${d.total} checked · ${hhmm(d.at)}` : `snapshot · ${hhmm(d.at)}`
+  lamp.querySelector('span').textContent = live ? `live · ${d.total} checked · ${hhmm(d.at)}` : pending ? `snapshot · updating…` : `snapshot · ${hhmm(d.at)}`
   $('#lineH').textContent = `The quack line · last ${d.window || 24} h`
   $('#lineN').textContent = d.total
   $('#cR').textContent = `${d.counts.REAL} real`; $('#cP').textContent = `${d.counts.PARTIAL} partial`; $('#cQ').textContent = `${d.counts.QUACKERY} quackery`
-  $('#tnote').textContent = (live ? 'live · ' : 'snapshot · ') + 'checked ' + hhmm(d.at)
+  $('#tnote').textContent = (live ? 'live · ' : 'snapshot · ') + 'checked ' + hhmm(d.at) + (pending ? ' · updating' : '')
   // chips pick up today's verdicts
   $$('#try .chip').forEach((ch) => { const c = d.coins.find((x) => x.mint === ch.dataset.q); if (c) ch.className = 'chip c-' + c.verdict })
   drawLine(); drawTable()
