@@ -122,14 +122,19 @@ const ipfsPath = (u) => { const m = /\/ipfs\/(.+)$/.exec(u) || /^ipfs:\/\/(.+)$/
 async function fetchMetaJson(uri) {
   if (!uri || !/^(https?|ipfs):\/\//.test(uri)) return null
   const p = ipfsPath(uri)
-  const tries = p ? [uri.startsWith('ipfs://') ? null : uri, 'https://ipfs.io/ipfs/' + p, 'https://dweb.link/ipfs/' + p, 'https://gateway.pinata.cloud/ipfs/' + p].filter(Boolean) : [uri]
-  for (const u of tries) {
-    try {
-      const r = await get(u, { timeout: 4500, max: 400_000, accept: 'application/json' })
-      if (r.ok) return JSON.parse(r.text)
-    } catch {}
+  const tries = p
+    ? [uri.startsWith('ipfs://') ? null : uri, 'https://pump.mypinata.cloud/ipfs/' + p, 'https://ipfs.io/ipfs/' + p, 'https://dweb.link/ipfs/' + p, 'https://gateway.pinata.cloud/ipfs/' + p].filter(Boolean)
+    : [uri]
+  // Race the gateways: IPFS is slow and flaky, the first good answer wins.
+  try {
+    return await Promise.any([...new Set(tries)].map(async (u) => {
+      const r = await get(u, { timeout: 6000, max: 400_000, accept: 'application/json' })
+      if (!r.ok) throw new Error(String(r.status))
+      return JSON.parse(r.text)
+    }))
+  } catch {
+    return null
   }
-  return null
 }
 
 export async function metadata(mint) {
