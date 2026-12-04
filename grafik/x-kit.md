@@ -38,7 +38,7 @@ Plats: Solana · the quantum meta
 
 ## Launch-inlägget (~1 510 tecken, vecket efter "QUACK is live. quackcheck.fun")
 
-Fäst direkt. Bifoga launch-bilden (Live · $QUACK).
+Fäst direkt. Bifoga launch-videon (`grafik/QUACK-launch.mp4`, 21 s) eller launch-bilden (Live · $QUACK).
 
 ```text
 Every hour a new coin calls itself quantum-proof. Almost none of them can name the scheme.

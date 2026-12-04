@@ -1,0 +1,280 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Archivo";src:url(../../fonts/archivo.woff2) format("woff2-variations");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"Martian Mono";src:url(../../fonts/martian.woff2) format("woff2-variations");font-weight:100 800;font-stretch:75% 112.5%}
+:root{--bg:#0B1B17;--bg2:#0D201B;--panel:#10271F;--panel2:#132E25;--line:#1D3B31;--line2:#2A5243;--text:#ECF1E6;--mute:#93AC9F;--dim:#5F7D70;--real:#5CE8C2;--partial:#A3A4FF;--quack:#FF8A3D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Archivo",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 700px at 30% 20%,#11291F 0%,rgba(11,27,23,0) 70%),var(--bg)}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+.sc{position:absolute;inset:0;opacity:0}
+.mono{font-family:"Martian Mono",monospace;font-stretch:87.5%}
+.ab{position:absolute}
+
+/* S1 */
+#feed{position:absolute;left:1060px;top:0;width:800px;height:1080px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+#feedIn{position:absolute;left:0;top:0;width:100%}
+.fr{height:84px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:0 10px}
+.fr .av{width:48px;height:48px;border-radius:12px;background:#1C3F35;display:grid;place-items:center;font-weight:800;font-stretch:125%;font-size:14px;color:var(--mute)}
+.fr b{font-size:26px;font-weight:700}
+.fr span{font-size:24px;color:var(--mute)}
+.fr i{margin-left:auto;font-style:normal;font-size:16px;color:var(--dim)}
+.fr em{font-style:normal;font-size:14px;color:var(--bg);background:var(--text);border-radius:6px;padding:4px 8px;margin-left:12px}
+.big{font-weight:820;font-stretch:112%;letter-spacing:-.025em;line-height:.95}
+.kick{font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.kick b{font-weight:500;color:var(--text);border:1.5px solid var(--line2);border-radius:8px;padding:7px 11px;margin-right:16px}
+
+/* S2 */
+.brand{display:flex;align-items:center;gap:16px}
+.brand b{font-weight:850;font-stretch:125%;letter-spacing:.05em;font-size:34px}
+#bar{left:310px;top:430px;width:1300px;height:124px;background:var(--panel);border:2px solid var(--line2);border-radius:24px;display:flex;align-items:center;gap:20px;padding:0 16px 0 22px}
+#bar .k{font-size:17px;color:var(--dim);border:1.5px solid var(--line2);border-radius:10px;padding:12px 13px}
+#bar .val{flex:1;font-size:34px;color:var(--text);white-space:nowrap;overflow:hidden}
+#bar .ph{color:var(--dim)}
+#bar .btn{background:var(--text);color:var(--bg);font-weight:700;font-size:28px;border-radius:16px;padding:24px 34px;white-space:nowrap}
+#steps{left:520px;top:610px;width:900px}
+.st{display:flex;align-items:center;gap:22px;height:62px;font-size:30px;color:var(--dim)}
+.st i{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--line2);flex:none}
+.st.on{color:var(--text)} .st.on i{border-color:var(--text);border-top-color:transparent}
+.st.done{color:var(--mute)} .st.done i{border-color:var(--real);background:var(--real)}
+
+/* report card */
+.card{position:absolute;left:330px;top:150px;width:1260px;background:var(--panel);border:2px solid var(--line);border-radius:30px;overflow:hidden}
+.card .hd{display:flex;align-items:center;gap:20px;padding:26px 34px;border-bottom:2px solid var(--line)}
+.card .hd .av{width:64px;height:64px;border-radius:16px;background:#1C3F35;display:grid;place-items:center;font-weight:800;font-stretch:125%;font-size:18px}
+.card .nm{font-size:34px;font-weight:700}
+.card .nm span{color:var(--mute);font-weight:500;margin-left:12px}
+.card .ad{font-size:17px;color:var(--dim);margin-top:6px}
+.card .when{margin-left:auto;text-align:right;font-size:17px;color:var(--dim);line-height:1.6}
+.card .vd{display:flex;align-items:center;gap:36px;padding:30px 34px 24px;height:170px}
+.card .w{font-weight:900;font-stretch:125%;font-size:118px;white-space:nowrap;line-height:.9;letter-spacing:-.01em;transform-origin:left center}
+.card .vd p{font-size:25px;line-height:1.4;color:var(--mute);max-width:640px}
+.card .vd p b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}
+.card ul{list-style:none;padding:0 34px}
+.card li{display:grid;grid-template-columns:44px 230px 1fr auto;gap:18px;align-items:center;height:74px;border-top:2px solid var(--line);font-size:24px}
+.card li .n{font-size:16px;color:var(--dim)} .card li .l{color:var(--mute)}
+.card li code{font-family:"Martian Mono",monospace;font-stretch:87.5%;font-size:18px;background:var(--panel2);border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;margin-right:8px}
+.card li .s{font-size:17px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.card li .s:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.ok{color:var(--real)} .mid{color:var(--partial)} .bad{color:var(--quack)}
+.card .sc2{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;margin:4px 34px 0;padding:22px 0 28px;border-top:2px solid var(--line)}
+.card .sc2 .k{font-size:24px;color:var(--mute)} .card .sc2 .k small{display:block;font-family:"Martian Mono",monospace;font-stretch:87.5%;font-size:14px;letter-spacing:.12em;color:var(--partial);margin-top:4px}
+.bar{position:relative;height:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.bar b{border-radius:99px;opacity:.3}
+.bar b:nth-child(1){background:var(--real)} .bar b:nth-child(2){background:var(--partial)} .bar b:nth-child(3){background:var(--quack)}
+.bar i{position:absolute;top:-9px;width:7px;height:32px;border-radius:4px;background:var(--text);box-shadow:0 0 0 5px var(--panel);transform:translateX(-3px)}
+.card .num{font-weight:850;font-stretch:125%;font-size:48px}
+.card .num span{font-size:22px;color:var(--dim);font-weight:500}
+.redact{display:inline-block;background:#24453A;border-radius:6px;color:transparent;height:.9em;vertical-align:-.05em}
+
+/* S5 */
+#plot{position:absolute;left:0;top:0;width:1920px;height:1080px}
+
+/* S6 */
+.pill{display:inline-flex;align-items:center;gap:14px;border:1.5px solid rgba(236,241,230,.18);background:rgba(11,27,23,.5);border-radius:99px;padding:14px 26px;font-size:26px}
+.pill i{width:12px;height:12px;border-radius:50%;background:var(--real);box-shadow:0 0 16px var(--real)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1: the feed -->
+  <div class="sc" id="s1">
+    <div id="feed"><div id="feedIn"></div></div>
+    <div class="ab kick mono" style="left:130px;top:250px" id="s1k"><b>Quantum meta</b>Solana · today</div>
+    <div class="ab big" style="left:130px;top:330px;font-size:80px;white-space:nowrap" id="s1a">A new coin says<br>quantum every hour.</div>
+    <div class="ab big" style="left:130px;top:560px;font-size:80px;white-space:nowrap" id="s1b">Almost none can<br><span style="color:var(--quack)">name the scheme.</span></div>
+  </div>
+
+  <!-- S2: paste a CA -->
+  <div class="sc" id="s2">
+    <div class="ab brand" style="left:310px;top:300px" id="s2brand"><svg viewBox="0 0 100 100" width="54" height="54"><path d="M61 57 C74 54 88 59 97 66 C100 69 98 73 94 73 C84 73 72 71 60 68 Z M58 72 C68 75 78 78 85 82 C88 84 86 88 82 88 C72 88 63 85 55 80 Z" fill="#FF8A3D"/><circle cx="43" cy="45" r="29" fill="none" stroke="#ECF1E6" stroke-width="15"/></svg><b>QUACK</b><span class="mono" style="font-size:20px;color:var(--mute);margin-left:20px;letter-spacing:.12em">PASTE A CA FROM THE QUANTUM META</span></div>
+    <div class="ab" id="bar"><span class="k mono">CA</span><span class="val mono" id="val"><span class="ph">Paste a CA, a site or a GitHub link</span></span><span class="btn" id="btn">Run check →</span></div>
+    <div class="ab" id="steps"></div>
+  </div>
+
+  <!-- S3: REAL -->
+  <div class="sc" id="s3">
+    <div class="ab kick mono" style="left:330px;top:84px" id="s3k"><b>Lab report</b>live data · site · code · chain</div>
+    <div class="card" id="cardA"></div>
+  </div>
+
+  <!-- S4: QUACKERY -->
+  <div class="sc" id="s4">
+    <div class="ab kick mono" style="left:330px;top:84px" id="s4k"><b>Lab report</b>and the other kind</div>
+    <div class="card" id="cardB"></div>
+  </div>
+
+  <!-- S5: the quack line -->
+  <div class="sc" id="s5">
+    <div class="ab kick mono" style="left:160px;top:150px" id="s5k"><b>The quack line</b>checked today</div>
+    <div class="ab big" style="left:160px;top:220px;font-size:84px;width:1500px" id="s5t">Every quantum coin on Solana.<br><span style="color:var(--mute)">Checked every 15 minutes.</span></div>
+    <svg id="plot" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6: end card -->
+  <div class="sc" id="s6">
+    <div class="ab" style="left:0;right:0;top:300px;display:flex;justify-content:center;align-items:center;gap:44px" id="s6row">
+      <svg viewBox="0 0 100 100" width="230" height="230" style="overflow:visible">
+        <path id="bill" d="M61 57 C74 54 88 59 97 66 C100 69 98 73 94 73 C84 73 72 71 60 68 Z M58 72 C68 75 78 78 85 82 C88 84 86 88 82 88 C72 88 63 85 55 80 Z" fill="#FF8A3D" style="transform-origin:58px 70px"/>
+        <circle id="ring" cx="43" cy="45" r="29" fill="none" stroke="#ECF1E6" stroke-width="15" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 43 45)"/>
+      </svg>
+      <div class="big" id="word" style="font-size:210px;font-weight:850;font-stretch:125%;letter-spacing:.02em">QUACK</div>
+    </div>
+    <div class="ab big" style="left:0;right:0;top:600px;text-align:center;font-size:66px;font-weight:700;font-stretch:108%" id="tag">Quantum tech, or quantum <span style="color:var(--quack)">quackery?</span></div>
+    <div class="ab" style="left:0;right:0;top:760px;display:flex;justify-content:center;gap:24px" id="pills">
+      <span class="pill mono"><i></i>Live · $QUACK</span>
+      <span class="pill mono" style="border-color:rgba(236,241,230,.35)">quackcheck.fun</span>
+    </div>
+  </div>
+
+  <canvas id="grain" width="960" height="540"></canvas>
+</div>
+
+<script>
+// ---------- data (from the live site, 4 Dec) ----------
+const FEED = [['QRL','Quantum Resistant Ledger'],['Schrodinger','Quantum Cat'],['QI','Quantum Inu'],['Q','Q-Day'],['QPC','Quantum-Proof Coin'],['QC','Quantum Cat'],
+  ['QUBIT','Qubit'],['YOYO','Quantum Resistant Yoyo Coin'],['QRT','Quantum-Resistant Token'],['Q-DAY','Q-DAY'],['QRCoin','Quantum-Resistant Coin'],['QOLD','quantum proof digital gold'],
+  ['ROCK','Quantum Resistant Rock'],['QCAT','Quantum Cat'],['FORGE','Quantum Resistant Mascot'],['QUANTUM','Quantum Finance'],['PQC','Post-Quantum Cat'],['PQI','Post-Quantum Inu'],
+  ['PQB','Post Quantum Bitcoin'],['QTM','Quantum'],['PQD','Post-Quantum Dog'],['QUANTUM','Quantum Coin']]
+const SCORES = [[40,"P"],[40,"P"],[40,"P"],[2,"R"],[96,"Q"],[96,"Q"],[99,"Q"],[40,"P"],[40,"P"],[98,"Q"],[40,"P"],[98,"Q"],[96,"Q"],[99,"Q"],[98,"Q"],[53,"P"],[98,"Q"],[98,"Q"],[98,"Q"],[98,"Q"],[98,"Q"],[98,"Q"],[98,"Q"],[98,"Q"],[96,"Q"],[98,"Q"],[98,"Q"],[96,"Q"],[98,"Q"],[98,"Q"],[96,"Q"],[98,"Q"]]
+const HEX = {R:'#5CE8C2',P:'#A3A4FF',Q:'#FF8A3D'}
+const STEPS = ['Reading the coin','Reading the site and its JS','Reading the GitHub','Checking addresses on Solana','Weighing five signals']
+const CA = 'B2hcnpjxy68KAmUqZW3ijHfcwmkgkW3i6iEmGZoG5y3x'
+
+// ---------- build ----------
+const $ = (s) => document.querySelector(s)
+let rows = ''
+for (let k = 0; k < 3; k++) FEED.forEach(([s, n], i) => { rows += `<div class="fr"><div class="av">${s.slice(0, 3).toUpperCase()}</div><b>$${s}</b><span>${n}</span><i class="mono">${((i * 7 + k * 3) % 58) + 1}m ago</i>${(i + k) % 5 === 0 ? '<em class="mono">NEW</em>' : ''}</div>` })
+$('#feedIn').innerHTML = rows
+$('#steps').innerHTML = STEPS.map((s) => `<div class="st"><i></i>${s}</div>`).join('')
+
+function card(d) {
+  return `<div class="hd"><div class="av">${d.av}</div><div><div class="nm">${d.t}<span>${d.s}</span></div><div class="ad mono">${d.ad}</div></div><div class="when mono">lab report<br>${d.when}</div></div>
+  <div class="vd"><div class="w" style="color:${d.col}${d.wsize ? `;font-size:${d.wsize}px` : ''}">${d.v}</div><p><b>${d.clear}</b>${d.h}</p></div>
+  <ul>${d.rows.map(([l, v, s, c], i) => `<li><span class="n mono">0${i + 1}</span><span class="l">${l}</span><span class="v">${v}</span><span class="s mono ${c}">${s}</span></li>`).join('')}</ul>
+  <div class="sc2"><div class="k">Quack score<small>ESTIMATE</small></div><div class="bar"><b></b><b></b><b></b><i></i></div><div class="num">${d.score}<span>/100</span></div></div>`
+}
+$('#cardA').innerHTML = card({ av: 'SQL', t: '$SQL', s: 'SQLANA', ad: 'B2hc…5y3x · site: pqc.market', when: 'checked 07:58', v: 'REAL', col: '#5CE8C2', clear: '5 of 5 signals clear.',
+  h: 'Names real schemes, ships code that uses them, and points to something live on Solana.', score: 2,
+  rows: [['Schemes named', '<code>ML-DSA-65</code><code>SLH-DSA</code><code>Falcon-512</code><code>WOTS</code><code>w=16</code>', '6 real', 'ok'],
+    ['Code', 'pqcmarket/pqcmarket · TypeScript · pushed 1 d ago', 'fresh', 'ok'],
+    ['In the code', 'wots · slh-dsa · ml-dsa · falcon · @noble/post-quantum', 'matches site', 'ok'],
+    ['On-chain', 'Program DNsP…cg9F named on the site is live on Solana', 'executable', 'ok'],
+    ['Buzzwords', '8 hype phrases vs 93 specifics', 'low', 'ok']] })
+$('#cardB').innerHTML = card({ wsize: 82, av: '?', t: '$<span class="redact" style="width:150px"></span>', s: 'Quantum <span class="redact" style="width:120px"></span>', ad: '<span class="redact" style="width:90px"></span> · site: <span class="redact" style="width:160px"></span>', when: 'checked 08:12', v: 'QUACKERY', col: '#FF8A3D', clear: '0 of 5 signals clear.',
+  h: 'Says “quantum encoded”, names no scheme, and links no code.', score: 99,
+  rows: [['Schemes named', 'No ML-DSA, SLH-DSA, Falcon, WOTS or XMSS anywhere', 'none named', 'bad'],
+    ['Code', 'No GitHub linked from the coin or its site', 'no repo', 'bad'],
+    ['In the code', 'Nothing to compare the site against', 'no code', 'bad'],
+    ['On-chain', 'No program, memo or proof on Solana', 'site only', 'bad'],
+    ['Buzzwords', '“quantum encoded” ×4, nothing specific behind it', 'all hype', 'bad']] })
+
+// grain (deterministic)
+;(function () {
+  const c = $('#grain'), x = c.getContext('2d'), d = x.createImageData(c.width, c.height)
+  let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+  for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 }
+  x.putImageData(d, 0, 0); c.style.width = '1920px'; c.style.height = '1080px'
+})()
+
+// plot geometry
+const X0 = 160, X1 = 1760, Y0 = 860, R = 10, STEP = 22
+const PX = (v) => X0 + (v / 100) * (X1 - X0)
+const dots = (() => {
+  const st = {}, out = []
+  SCORES.slice().sort((a, b) => a[0] - b[0]).forEach(([v, k]) => { const b = Math.round(v / 1.6); st[b] = (st[b] || 0) + 1; out.push({ x: PX(Math.min(100, b * 1.6)), y: Y0 - 18 - (st[b] - 1) * STEP, c: HEX[k] }) })
+  return out
+})()
+let plotBase = ''
+;[[0, 33, 'REAL', 'R'], [33, 66, 'PARTIAL', 'P'], [66, 100, 'QUACKERY', 'Q']].forEach(([a, b, t, k]) => {
+  plotBase += `<line x1="${PX(a) + 5}" x2="${PX(b) - 5}" y1="${Y0}" y2="${Y0}" stroke="${HEX[k]}" stroke-width="4" stroke-linecap="round"/>`
+  plotBase += `<text x="${PX(a) + 5}" y="${Y0 + 46}" fill="${HEX[k]}" font-family="Martian Mono" font-size="22" letter-spacing="3" style="font-stretch:87.5%">${t}</text>`
+})
+
+// ---------- timeline ----------
+const clamp = (x) => Math.max(0, Math.min(1, x))
+const p = (t, a, b) => clamp((t - a) / (b - a))
+const eo = (x) => 1 - Math.pow(1 - x, 3)
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+const show = (el, o, dy = 0, sc = 1) => { el.style.opacity = o; el.style.transform = `translateY(${dy}px) scale(${sc})` }
+const scene = (id, t, a, b, fi = 0.35, fo = 0.3) => { const o = Math.min(p(t, a, a + fi), 1 - p(t, b - fo, b)); $(id).style.opacity = t < a || t > b ? 0 : o; return o }
+const rise = (el, t, a, d = 0.5, dist = 30) => { const k = eo(p(t, a, a + d)); show(el, k, (1 - k) * dist) }
+
+window.render = function (t) {
+  // S1 0 – 3.6
+  scene('#s1', t, 0, 3.6, 0.25)
+  $('#feedIn').style.transform = `translateY(${-140 - t * 120}px)`
+  rise($('#s1k'), t, 0.1); rise($('#s1a'), t, 0.25, 0.6, 40); rise($('#s1b'), t, 1.55, 0.6, 40)
+
+  // S2 3.6 – 6.8
+  scene('#s2', t, 3.6, 6.8)
+  rise($('#s2brand'), t, 3.65); rise($('#bar'), t, 3.75, 0.5, 24)
+  const pasted = t >= 4.25
+  $('#val').innerHTML = pasted ? CA : '<span class="ph">Paste a CA, a site or a GitHub link</span>'
+  $('#val').style.background = pasted ? `rgba(92,232,194,${0.18 * (1 - p(t, 4.25, 4.75))})` : 'transparent'
+  const press = t >= 4.75 && t < 4.95
+  $('#btn').style.transform = press ? 'scale(.95)' : 'scale(1)'
+  $('#btn').style.opacity = t >= 4.95 ? 0.6 : 1
+  ;[...document.querySelectorAll('.st')].forEach((el, i) => {
+    const a = 5.0 + i * 0.3
+    rise(el, t, a, 0.3, 14)
+    el.className = 'st' + (t >= a + 0.3 ? ' done' : t >= a ? ' on' : '')
+    const ic = el.querySelector('i'); ic.style.transform = el.classList.contains('on') ? `rotate(${t * 720}deg)` : 'none'
+  })
+
+  // S3 6.8 – 11.4  (REAL)
+  scene('#s3', t, 6.8, 11.4)
+  cardAnim($('#cardA'), t, 6.85, 'REAL', 2)
+  rise($('#s3k'), t, 6.9)
+
+  // S4 11.4 – 13.9  (QUACKERY)
+  scene('#s4', t, 11.4, 14.2, 0.3)
+  cardAnim($('#cardB'), t, 11.45, 'QUACKERY', 99, 0.16)
+  rise($('#s4k'), t, 11.5)
+
+  const u = t - 0.3 // S5 and S6 start 0.3 s later
+  // S5 13.9 – 17.3
+  scene('#s5', u, 13.9, 17.3)
+  rise($('#s5k'), u, 14.0); rise($('#s5t'), u, 14.1, 0.6, 30)
+  let h = `<g opacity="${eo(p(u, 14.3, 14.8))}">${plotBase}</g>`
+  dots.forEach((d, i) => {
+    const a = 14.6 + i * 0.045, k = eo(p(u, a, a + 0.25))
+    if (k > 0) h += `<circle cx="${d.x}" cy="${d.y - (1 - k) * 40}" r="${R * (0.4 + 0.6 * k)}" fill="${d.c}" opacity="${k}"/>`
+  })
+  const lab = eo(p(u, 16.2, 16.6))
+  h += `<text x="${PX(2) + 22}" y="${Y0 - 10}" fill="#ECF1E6" opacity="${lab}" font-family="Martian Mono" font-size="22" style="font-stretch:87.5%">$SQL</text>`
+  $('#plot').innerHTML = h
+
+  // S6 17.3 – 21
+  scene('#s6', u, 17.3, 21.0, 0.3, 0.001)
+  const ring = eio(p(u, 17.4, 18.1))
+  $('#ring').style.strokeDashoffset = 100 - 100 * ring
+  const bill = eo(p(u, 18.0, 18.35))
+  $('#bill').style.transform = `scale(${0.3 + 0.7 * bill})`; $('#bill').style.opacity = bill
+  const w = eo(p(u, 18.1, 18.7)); $('#word').style.opacity = w; $('#word').style.transform = `translateX(${(1 - w) * 40}px)`
+  rise($('#tag'), u, 18.6, 0.6, 26); rise($('#pills'), u, 19.0, 0.6, 20)
+}
+
+function cardAnim(el, t, a, v, score, gap = 0.32) {
+  rise(el, t, a, 0.5, 40)
+  const lis = el.querySelectorAll('li')
+  lis.forEach((li, i) => { const s = a + 0.5 + i * gap; const k = eo(p(t, s, s + 0.3)); li.style.opacity = k; li.style.transform = `translateX(${(1 - k) * 24}px)`
+    const tag = li.querySelector('.s'); tag.style.opacity = eo(p(t, s + 0.15, s + 0.35)) })
+  const vs = a + 0.5 + lis.length * gap + 0.1
+  const w = el.querySelector('.w'), wk = eo(p(t, vs, vs + 0.35))
+  w.style.opacity = wk; w.style.transform = `scale(${1.25 - 0.25 * wk})`
+  el.querySelector('.vd p').style.opacity = eo(p(t, vs + 0.15, vs + 0.5))
+  const bar = el.querySelector('.bar'), bk = eio(p(t, vs + 0.3, vs + 0.9))
+  bar.querySelector('i').style.left = (bk * score) + '%'
+  bar.querySelectorAll('b').forEach((b, i) => { const on = (v === 'REAL' && i === 0) || (v === 'QUACKERY' && i === 2); b.style.opacity = on ? 0.3 + 0.7 * bk : 0.3 })
+  const num = el.querySelector('.num'); num.firstChild.nodeValue = String(Math.round(bk * score)); num.style.opacity = bk > 0 ? 1 : 0.4
+}
+window.READY = document.fonts.ready.then(() => { render(0); return true })
+</script>
+</body>
+</html>
