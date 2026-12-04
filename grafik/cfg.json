@@ -1,7 +1,7 @@
 {
  "name": "QUACK",
  "ticker": "QUACK",
- "handle": "QuackCheck",
+ "handle": "UseQuackCheck",
  "domain": "quackcheck.fun",
  "bio": "Paste a quantum-meta CA. QUACK reads the site, the GitHub and Solana, and shows if the post-quantum claims are REAL, PARTIAL or QUACKERY.",
  "palette": {

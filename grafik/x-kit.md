@@ -12,7 +12,7 @@ Alternativ:
 - FIPS ($FIPS) – Name the standard. (för den tekniska publiken, smalare)
 - DUCKTEST ($DUCK) – If it quacks… (samma ordvits, mer meme)
 
-Handle (bäst först): @QuackCheck · @QuackLabFun · @usequack · @QuackScore
+Handle: @UseQuackCheck (valt)
 Domän (bäst först): quackcheck.fun (ledig 4 dec) · quack.report (ledig) · quackscore.fun (ledig) · isitquack.fun (ledig)
 Visningsnamn: QUACK
 
@@ -75,7 +75,7 @@ Quantum tech, or quantum quackery?
 
 Svar 1 direkt under:
 ```text
-CA: [CA]
+CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump
 
 This is the only one.
 ```
@@ -104,16 +104,16 @@ Click a dot or a row and the full lab report opens: which schemes it names, when
 Try it: filter the list to Real and see who's left.
 ```
 
-**När coinen får uppmärksamhet – tag-uppdateringen** (~950 tecken, vecket efter "…REAL, PARTIAL or QUACKERY."). Byt @QuackCheck om kontot får ett annat handle. Tag-funktionen är inte byggd än, så inlägget säger "next" och villkoret står med.
+**När coinen får uppmärksamhet – tag-uppdateringen** (~950 tecken, vecket efter "…REAL, PARTIAL or QUACKERY."). Tag-funktionen är inte byggd än, så inlägget säger "next" och villkoret står med.
 ```text
 Next for QUACK: tag us, get the verdict.
 
-See a quantum coin shilled on your timeline? Reply @QuackCheck under the post. QUACK reads the coin's site, its GitHub and Solana, and answers right in the thread: REAL, PARTIAL or QUACKERY.
+See a quantum coin shilled on your timeline? Reply @UseQuackCheck under the post. QUACK reads the coin's site, its GitHub and Solana, and answers right in the thread: REAL, PARTIAL or QUACKERY.
 
 If $QUACK keeps getting this kind of attention, that's the update we ship next.
 
 How it will work:
-→ tag @QuackCheck under any coin's post, or under a project's own announcement
+→ tag @UseQuackCheck under any coin's post, or under a project's own announcement
 → QUACK pulls the CA or the site link out of the post
 → runs the same five signals as quackcheck.fun: schemes named, code, in the code, on-chain, buzzwords
 → replies with the verdict, the Quack score (an estimate) and a link to the full lab report
@@ -132,7 +132,7 @@ Quantum tech, or quantum quackery? Soon you can ask under the post.
 Paste any quantum coin, get REAL, PARTIAL or QUACKERY. QUACK reads the site, the GitHub and Solana so you don't have to.
 
 $QUACK
-CA: [CA]
+CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump
 quackcheck.fun
 ```
 

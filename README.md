@@ -1,7 +1,7 @@
 Kategori: 5. Verktyg och checkers
 Tagline: Quantum tech, or quantum quackery?
 Plattform: pump.fun
-CA: (fylls i vid launch)   Domän: quackcheck.fun   X: @QuackCheck
+CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump   Domän: quackcheck.fun   X: @UseQuackCheck
 Live nu: https://quack-two-alpha.vercel.app (tills quackcheck.fun är köpt och kopplad i Vercel)
 
 # QUACK ($QUACK)
