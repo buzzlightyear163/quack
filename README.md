@@ -34,7 +34,7 @@ Utslaget formuleras som automatiska signaler, inte anklagelser, och sajten säge
 - `api/today.js`: dagens quantum-coins, cachas i 15 minuter.
 - `api/_lib.js`: hjälpfunktioner för servern (RPC, PDA, sajtläsare, adresser).
 - `fonts/`: Archivo och Martian Mono, lokala.
-- `og.png`, `fav.png`, `grafik/` (pfp, banner, launch, og, `cfg.json`, `x-kit.md`).
+- `og.jpg`, `fav.png`, `grafik/` (`cfg.json`, `x-kit.md` och `out/a/` med pfp, banner, launch, og, X-profil-preview).
 
 ## Fyll i vid launch
 
@@ -61,7 +61,7 @@ GitHub → Vercel, Framework: **Other**, ingen build command, output = roten. `v
 ## Kolla efter deploy
 
 1. Typsnitten: Archivo (rubrikerna) och Martian Mono (små etiketter) laddas från `/fonts/`.
-2. X-förhandsvisning: `og.png` ska synas när länken klistras in i X.
+2. X-förhandsvisning: `og.jpg` ska synas när länken klistras in i X.
 3. Live-lampan uppe till höger ska säga `live · N checked · tid`. Om den säger `snapshot` svarar inte `/api/today`.
 4. `/api/check?ca=B2hcnpjxy68KAmUqZW3ijHfcwmkgkW3i6iEmGZoG5y3x` ska ge sajten pqc.market, scheman och programmet `DNsP…cg9F`.
 5. Testa exempelknapparna: $SQL (REAL), $PQC och q-pad (QUACKERY), samt GitHub-länken pqcmarket.
