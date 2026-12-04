@@ -1,0 +1,122 @@
+# QUACK ($QUACK) · X-kit
+
+Konto med X Premium. Texterna är på engelska. Kolla länken innan launch-inlägget går ut och CA:n innan svaret under går ut.
+
+## Namn, ticker, handle, domän
+
+**Nuvarande:** QUACK ($QUACK) – Quantum tech, or quantum quackery?
+
+Alternativ:
+- QED ($QED) – Show the proof. (matte och kvant, kort ticker)
+- PEER ($PEER) – Peer review before you ape. (forskningskänsla, säger vad det gör)
+- FIPS ($FIPS) – Name the standard. (för den tekniska publiken, smalare)
+- DUCKTEST ($DUCK) – If it quacks… (samma ordvits, mer meme)
+
+Handle (bäst först): @QuackCheck · @QuackLabFun · @usequack · @QuackScore
+Domän (bäst först): quackcheck.fun (ledig 4 dec) · quack.report (ledig) · quackscore.fun (ledig) · isitquack.fun (ledig)
+Visningsnamn: QUACK
+
+**Kärnmening (postas inte):** QUACK is a checker for the quantum meta: paste a coin's CA and it reads the site, the GitHub and Solana to show whether the post-quantum claims are real.
+
+## Bio (max 160, utan $ticker)
+
+Manifest (150 tecken):
+```text
+Every coin says quantum now. Few can name the scheme. Paste a CA: QUACK reads the site, the GitHub and Solana, and calls it REAL, PARTIAL or QUACKERY.
+```
+
+Överblick (148 tecken):
+```text
+Paste a quantum-meta CA. Get the verdict.
+· reads the site, the GitHub and Solana
+· REAL, PARTIAL or QUACKERY
+· every new quantum coin, checked live
+```
+
+Webbplats: quackcheck.fun (läggs in när launch-inlägget postas)
+Plats: Solana · the quantum meta
+
+## Launch-inlägget (~1 510 tecken, vecket efter "QUACK is live. quackcheck.fun")
+
+Fäst direkt. Bifoga launch-bilden (Live · $QUACK).
+
+```text
+Every hour a new coin calls itself quantum-proof. Almost none of them can name the scheme.
+
+QUACK reads a coin's site, its GitHub and Solana, and shows you whether the post-quantum claims hold up before you ape.
+
+QUACK is live.
+quackcheck.fun
+
+Paste a CA. Five signals, all automatic:
+
+→ Schemes named: ML-DSA, SLH-DSA, Falcon, WOTS, XMSS, and their parameters
+→ Code: is there a repo, when was it last pushed, how many commits
+→ In the code: do those schemes actually show up in the source
+→ On-chain: is the program on the site live on Solana
+→ Buzzwords: "quantum encoded" counted against specifics
+
+And one trap it catches: memes that link a real project's website and GitHub. If the site never mentions the CA you pasted, it can't get REAL.
+
+Out comes REAL, PARTIAL or QUACKERY, a Quack score (an estimate, and labelled as one) and a share card for X.
+
+Checked today: every 15 minutes QUACK scans Solana for new quantum coins, checks every one of them and puts it on the quack line. One look shows where today's meta lands.
+
+Why now: the NSA just urged a faster move to quantum-resistant crypto, Bitcoin wilted, and quantum became the meta overnight. Real post-quantum crypto has names and standards. "Quantum encoded" isn't one of them.
+
+Creator fees: 60% buy back $QUACK, 25% keep the lab running, 15% fund the realest-quantum board and badge (next).
+
+Try it: paste the last quantum coin you aped.
+
+Automatic signals, not accusations. Not financial advice.
+
+Quantum tech, or quantum quackery?
+```
+
+Svar 1 direkt under:
+```text
+CA: [CA]
+
+This is the only one.
+```
+
+## Efter launch
+
+**1. Första timmarna – CA och kärnan** (~200 tecken, CA:n syns utan "Show more")
+```text
+Paste any quantum coin, get REAL, PARTIAL or QUACKERY. QUACK reads the site, the GitHub and Solana so you don't have to.
+
+$QUACK
+CA: [CA]
+quackcheck.fun
+```
+
+**2. Dag 1–2 – djupdykning: checked today och the quack line** (~620 tecken). Bifoga en skärmdump av quack line och tabellen.
+```text
+Every quantum coin launched on Solana today, already checked.
+
+The quack line on quackcheck.fun plots them all: REAL on the left, QUACKERY on the right, each dot a coin run through the same five signals.
+
+How it works:
+→ every 15 minutes QUACK pulls new quantum-meta coins from DexScreener
+→ reads each coin's metadata, site, docs and JS
+→ follows any GitHub link and reads the code
+→ looks up every Solana address on the site
+
+Click a dot or a row and the full lab report opens: which schemes it names, when the repo was last pushed, what's live on-chain.
+
+Try it: filter the list to Real and see who's left.
+```
+
+**3. Dag 2–3 – milstolpe och narrativet** (~460 tecken). Fyll i eller stryk raden med siffror.
+```text
+[X] holders · [X] quantum coins checked so far.
+
+NIST published its first post-quantum standards in 2024. ML-DSA is FIPS 204. SLH-DSA is FIPS 205. WOTS and XMSS sit in SP 800-208. A project that really uses them can name them, show the parameters and point to the code.
+
+"Quantum encoded" isn't on any list. Neither is "unhackable".
+
+That's the whole idea behind QUACK: names, code and chain on one side, hype on the other. Quantum tech, or quantum quackery.
+```
+
+Medvetet utelämnat: topplistan "realest quantum coins" och badgen nämns bara som "next" i launch-inlägget, eftersom de inte är byggda än. Inga coins nämns vid namn som quackery i inläggen.
