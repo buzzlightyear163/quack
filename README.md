@@ -2,6 +2,7 @@ Kategori: 5. Verktyg och checkers
 Tagline: Quantum tech, or quantum quackery?
 Plattform: pump.fun
 CA: (fylls i vid launch)   Domän: quackcheck.fun   X: @QuackCheck
+Live nu: https://quack-two-alpha.vercel.app (tills quackcheck.fun är köpt och kopplad i Vercel)
 
 # QUACK ($QUACK)
 
@@ -17,7 +18,7 @@ Klistra in en CA från quantum-metan. QUACK läser coinens sajt, dess GitHub och
 | GitHub: repo, senaste push, antal commits, språk, och om schemana finns i koden och beroendena | live (GitHub-API från besökarens webbläsare, med `api/code.js` som reserv) |
 | Solana-adresser på sajten kollas on-chain (körbart program?) och PQ-attestering i metadatan | live |
 | Checked today + quack line: alla quantum-coins på Solana från de senaste 24 h, kontrollerade med samma regler | live (`api/today.js`, cache 15 min). Om skanningen inte svarar visas en märkt snapshot |
-| Utslaget REAL / PARTIAL / QUACKERY | automatiska regler (`core.js`) |
+| Utslaget REAL / PARTIAL / QUACKERY | automatiska regler (`core.js`). Nämner sajten aldrig CA:n stannar utslaget på PARTIAL, eftersom memes ofta länkar ett riktigt projekts sajt och GitHub |
 | Quack score 0–100 | **estimate**, en viktning (schemes 30, in code 25, code 20, chain 15, buzz 10), märkt "estimate" överallt |
 | Delningskort 1200×630 + "Post on X" | live |
 | Topplistan "Realest quantum coins" + badge | next (dag 2) |
