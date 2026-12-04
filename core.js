@@ -170,7 +170,17 @@ export const specificsCount = (s) =>
 const GH_SKIP = new Set(['solana-labs', 'solana-foundation', 'anza-xyz', 'metaplex-foundation', 'coral-xyz', 'raydium-io',
   'jup-ag', 'pump-fun', 'pumpfun', 'vercel', 'facebook', 'nextjs', 'sponsors', 'features', 'orgs', 'about', 'pricing',
   'login', 'signup', 'topics', 'collections', 'marketplace', 'apps', 'settings', 'notifications', 'explore', 'site',
-  'open-quantum-safe', 'paulmillr', 'pq-crystals', 'sphincs', 'xmss', 'microsoft', 'google', 'cloudflare', 'nist', 'github'])
+  'open-quantum-safe', 'paulmillr', 'pq-crystals', 'sphincs', 'xmss', 'microsoft', 'google', 'cloudflare', 'nist', 'github',
+  'reown-com', 'walletconnect', 'wagmi-dev', 'wevm', 'rainbow-me', 'solana-developers', 'solana-mobile', 'phantom', 'project-serum',
+  'reactjs', 'react', 'mui', 'tailwindlabs', 'shadcn', 'shadcn-ui', 'radix-ui', 'pmndrs', 'mrdoob', 'greensock', 'framer', 'motiondivision',
+  'lodash', 'axios', 'sindresorhus', 'feross', 'ethers-io', 'chainsafe', 'bitcoinjs', 'zloirock', 'babel', 'webpack', 'vitejs', 'rollup',
+  'emotion-js', 'styled-components', 'tanstack', 'vuejs', 'sveltejs', 'angular', 'jquery', 'twbs', 'fortawesome', 'lucide-icons', 'floating-ui',
+  'popperjs', 'swiper', 'nolimits4web', 'juliangarnier', 'chartjs', 'tradingview', 'd3', 'uuidjs', 'ai', 'openai', 'anthropics', 'getsentry',
+  'posthog', 'segmentio', 'stripe', 'supabase', 'firebase', 'apollographql', 'graphql', 'socketio', 'mapbox', 'leaflet', 'highlightjs',
+  'prismjs', 'markedjs', 'remarkjs', 'unifiedjs', 'jestjs', 'facebookincubator', 'jsdom', 'nodejs', 'npm', 'yarnpkg', 'pnpm', 'denoland',
+  'oven-sh', 'evanw', 'swc-project', 'gatsbyjs', 'withastro', 'remix-run', 'nuxt', 'privy-io', 'dynamic-labs', 'coinbase', 'metamask',
+  'magiclabs', 'web3auth', 'helius-labs', 'triton-one', 'jito-labs', 'jito-foundation', 'orca-so', 'meteoraag', 'drift-labs', 'pyth-network',
+  'switchboard-xyz', 'wormhole-foundation', 'certusone', 'lifinance', 'uniswap', 'dexscreener', 'birdeye-so'])
 
 /** Pull GitHub owners/repos out of a list of URLs or a block of text. */
 export function repoLinks(input) {
@@ -363,6 +373,9 @@ export function verdict(input) {
   if (sig.schemes.s !== 'bad' && sig.inCode.s === 'ok' && sig.code.s !== 'bad' && (sig.schemes.s === 'ok' || sig.chain.s === 'ok')) v = 'REAL'
   else if (sig.schemes.s === 'bad' && sig.inCode.s !== 'ok' && sig.chain.s !== 'ok') v = 'QUACKERY'
   else v = 'PARTIAL'
+  // A coin can link someone else's site. If the tech checks out but the site never mentions this CA, it caps at PARTIAL.
+  const borrowed = input.siteLinked === false && v !== 'QUACKERY' && sig.schemes.s !== 'bad'
+  if (borrowed && v === 'REAL') v = 'PARTIAL'
 
   // Quack score: a weighting of the five signals, placed inside the verdict's band. An estimate.
   let raw = 0
@@ -371,7 +384,8 @@ export function verdict(input) {
   const score = Math.round(band[0] + (raw / 100) * (band[1] - band[0]))
   const clear = Object.values(sig).filter((x) => x.s === 'ok').length
 
-  return { verdict: v, score, clear, signals: sig, headline: headline(v, sig, input, top), hype, spec }
+  const head = borrowed ? 'Real tech on the site, but the site never mentions this CA. It may belong to another project.' : headline(v, sig, input, top)
+  return { verdict: v, score, clear, signals: sig, headline: head, borrowed, hype, spec }
 }
 
 function headline(v, sig, input, top) {

@@ -131,6 +131,7 @@ h1 .q{color:var(--quack)}
 .steps li.done{color:var(--mute)}
 .steps li.done i{border-color:var(--real);background:var(--real)}
 @keyframes spin{to{transform:rotate(360deg)}}
+.warn{margin:-6px 20px 12px;padding:9px 12px;border:1px dashed rgba(163,164,255,.45);border-radius:9px;font-size:10.5px;color:#C9CAFF;line-height:1.5}
 .rp-empty{padding:28px 20px;color:var(--mute);font-size:14px;line-height:1.5}
 
 /* quack line */
@@ -514,7 +515,8 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
     <div class="faq">
       <details><summary>Is a QUACKERY verdict an accusation?</summary><p>No. It means QUACK found no named scheme, no post-quantum code and nothing on Solana. Those are automatic signals from public data, not a judgement of the team. A pure meme with "quantum" in its name lands there by design, and that can be fine. Just know what you're buying.</p></details>
       <details><summary>Can a project fake REAL by pasting scheme names?</summary><p>Not with names alone. REAL needs a repo linked from the coin or its site, and the code in it has to use post-quantum crypto. Names on the site only get you PARTIAL.</p></details>
-      <details><summary>My project is real but got PARTIAL. What do I fix?</summary><p>Link your GitHub from the site or the coin's metadata, name the scheme with its parameters (ML-DSA-65, w=16), and put your program ID on the site. The next check picks it up.</p></details>
+      <details><summary>My project is real but got PARTIAL. What do I fix?</summary><p>Link your GitHub from the site or the coin's metadata, name the scheme with its parameters (ML-DSA-65, w=16), put your program ID on the site, and put your CA on the site too. The next check picks it up.</p></details>
+      <details><summary>Why does the site need to mention the CA?</summary><p>Anyone can launch a coin and link a real project's website and GitHub. If the tech checks out but the site never mentions the CA you pasted, QUACK says so and stops at PARTIAL, because the tech may belong to someone else.</p></details>
       <details><summary>Does QUACK need my wallet?</summary><p>No. It reads public data only: the coin, its site, GitHub and Solana. Nothing to sign, nothing to connect.</p></details>
       <details><summary>Why does it sometimes say "GitHub busy"?</summary><p>GitHub allows about 60 reads an hour per visitor without a key, and a check uses four or five. QUACK then asks its own server instead. If both are busy, run the check again in a minute.</p></details>
       <details><summary>Is this financial advice?</summary><p>No. QUACK shows what it can and can't find. Real code doesn't make a coin go up, and a meme can run without any. Do your own research.</p></details>
@@ -676,7 +678,7 @@ async function run(raw, opts = {}) {
   setStep2(3)
   if (ui) await new Promise((ok) => setTimeout(ok, 250))
   setStep2(4)
-  const result = Q.verdict({ hasSite: r.hasSite, hasText: r.hasText, scan: r.scan, code, chain: r.chain })
+  const result = Q.verdict({ hasSite: r.hasSite, hasText: r.hasText, scan: r.scan, code, chain: r.chain, siteLinked: r.siteLinked })
   if (ui) await new Promise((ok) => setTimeout(ok, 250))
   if (id !== runId) return
   $('#go').disabled = false
@@ -713,6 +715,7 @@ function render(d) {
   $('#report').innerHTML = `
     <div class="rp-head"><div class="av">${av}</div><div><div class="nm">${esc(tt.t)}${tt.s ? `<span>${esc(tt.s)}</span>` : ''}</div><div class="ad mono">${where.join(' · ') || '&nbsp;'}</div></div><div class="when mono">lab report<br>${d.example ? 'example · live' : 'checked ' + hhmm(d.at)}</div></div>
     <div class="verdict"><div class="w ${r.verdict}" style="color:${HEX[r.verdict]}">${r.verdict}</div><p><b>${r.clear} of 5 signals clear.</b>${esc(r.headline)}</p></div>
+    ${d.siteLinked === false ? `<div class="warn mono">The site never mentions this CA${r.borrowed ? ', so the verdict stops at PARTIAL' : ''}.</div>` : ''}
     <ul class="sig">${rows}</ul>
     <div class="score"><div class="k">Quack score<small>estimate</small></div><div class="bar ${r.verdict}"><b></b><b></b><b></b><i style="left:${r.score}%"></i></div><div class="num">${r.score}<span>/100</span></div></div>
     <div class="rp-foot mono">Automatic signals, not accusations · nfa<div class="b"><button data-act="copy">Copy link</button><button class="pri" data-act="card">Share card</button></div></div>`

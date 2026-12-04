@@ -383,10 +383,18 @@ export async function read({ ca, url }, opts = {}) {
   out.scan = mergeScans(siteScan, codeScan, descScan)
   out.site = site ? { ok: site.ok, url: site.url, final: site.final, host: site.host, title: site.title, pages: site.pages, bundles: site.bundles, error: site.error, chars: site.ok ? site.text.length + site.docsText.length : 0 } : null
 
-  const linkBag = [...websites, ...socials, out.coin?.description || '', ...(site?.links || []), site?.ok ? site.text + ' ' + site.docsText + ' ' + site.codeText.slice(0, 3_000_000) : '']
+  // GitHub links: what the coin and the site link to first. Links inside the JS bundles are mostly libraries,
+  // so those only count when the owner or repo name shares a word with the site, the coin's name or ticker.
+  const linkBag = [...websites, ...socials, out.coin?.description || '', ...(site?.links || []), site?.ok ? site.text + ' ' + site.docsText : '']
   if (meta?.json) linkBag.push(JSON.stringify(meta.json).slice(0, 20000))
   if (url && /github\.com/i.test(url)) linkBag.unshift(url)
-  out.repos = repoLinks(linkBag)
+  const words = [site?.host?.replace(/^www\./, '').split('.')[0], out.coin?.symbol, ...(out.coin?.name || '').split(/\s+/)]
+    .filter((w) => w && w.length >= 3).map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter((w) => w.length >= 3 && !/^(the|coin|token|quantum|post|resistant|proof|solana|sol)$/.test(w))
+  const fromCode = site?.ok ? repoLinks(site.codeText.slice(0, 3_000_000)).filter((l) => words.some((w) => (l.owner + ' ' + (l.repo || '')).toLowerCase().includes(w))) : []
+  const seen = new Set()
+  out.repos = [...repoLinks(linkBag), ...fromCode].filter((l) => { const k = (l.owner + '/' + (l.repo || '')).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true }).slice(0, 4)
+  // Does the site mention this coin at all? A meme can link a real project's site.
+  out.siteLinked = ca && site && site.ok ? [site.final, site.url, site.text, site.docsText, site.codeText, ...(site.links || [])].some((t) => (t || '').includes(ca)) : null
 
   const addrs = site?.ok ? addresses([site.text, site.docsText, site.codeText.slice(0, 3_000_000)], [ca].filter(Boolean)) : []
   out.chain = { programs: await programs(addrs), attestation: attestation(meta?.json), claims: out.scan.chainClaims, scanned: addrs.length }
@@ -416,7 +424,7 @@ export function serverGh() {
 export async function full(args, opts = {}) {
   const r = await read(args, opts)
   const code = r.repos.length ? await codeCheck(r.repos, serverGh()) : { found: false }
-  return { ...r, code, result: verdict({ hasSite: r.hasSite, hasText: r.hasText, scan: r.scan, code, chain: r.chain }) }
+  return { ...r, code, result: verdict({ hasSite: r.hasSite, hasText: r.hasText, scan: r.scan, code, chain: r.chain, siteLinked: r.siteLinked }) }
 }
 
 export async function pool(items, n, fn) {
