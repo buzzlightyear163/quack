@@ -1,8 +1,8 @@
 Kategori: 5. Verktyg och checkers
 Tagline: Quantum tech, or quantum quackery?
 Plattform: pump.fun
-CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump   Domän: quackcheck.fun   X: @UseQuackCheck
-Live nu: https://quack-two-alpha.vercel.app (tills quackcheck.fun är köpt och kopplad i Vercel)
+CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump   Domän: usequackchecker.fun   X: @UseQuackCheck
+Live: https://www.usequackchecker.fun (usequackchecker.fun skickas vidare till www) · reserv: https://quack-two-alpha.vercel.app
 
 # QUACK ($QUACK)
 
@@ -44,7 +44,7 @@ Utslaget formuleras som automatiska signaler, inte anklagelser, och sajten säge
 const CONFIG = {
   ca: '',                 // $QUACK mint. Tom visar "posted here and on X at launch".
   x: '',                  // https://x.com/QuackCheck
-  site: 'quackcheck.fun', // skrivs på delningskorten
+  site: 'usequackchecker.fun', // skrivs på delningskorten
   dexscreener: '',        // valfritt, annars byggs länken från CA:n
 }
 ```

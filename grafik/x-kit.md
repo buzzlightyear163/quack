@@ -13,7 +13,7 @@ Alternativ:
 - DUCKTEST ($DUCK) – If it quacks… (samma ordvits, mer meme)
 
 Handle: @UseQuackCheck (valt)
-Domän (bäst först): quackcheck.fun (ledig 4 dec) · quack.report (ledig) · quackscore.fun (ledig) · isitquack.fun (ledig)
+Domän: usequackchecker.fun (kopplad 14 dec, ersätter usequackchecker.fun)
 Visningsnamn: QUACK
 
 **Kärnmening (postas inte):** QUACK is a checker for the quantum meta: paste a coin's CA and it reads the site, the GitHub and Solana to show whether the post-quantum claims are real.
@@ -33,10 +33,10 @@ Paste a quantum-meta CA. Get the verdict.
 · every new quantum coin, checked live
 ```
 
-Webbplats: quackcheck.fun (läggs in när launch-inlägget postas)
+Webbplats: usequackchecker.fun (läggs in när launch-inlägget postas)
 Plats: Solana · the quantum meta
 
-## Launch-inlägget (~1 510 tecken, vecket efter "QUACK is live. quackcheck.fun")
+## Launch-inlägget (~1 510 tecken, vecket efter "QUACK is live. usequackchecker.fun")
 
 Fäst direkt. Bifoga launch-videon (`grafik/QUACK-launch.mp4`, 21 s) eller launch-bilden (Live · $QUACK).
 
@@ -46,7 +46,7 @@ Every hour a new coin calls itself quantum-proof. Almost none of them can name t
 QUACK reads a coin's site, its GitHub and Solana, and shows you whether the post-quantum claims hold up before you ape.
 
 QUACK is live.
-quackcheck.fun
+usequackchecker.fun
 
 Paste a CA. Five signals, all automatic:
 
@@ -91,7 +91,7 @@ This is the only one.
 ```text
 Every quantum coin launched on Solana today, already checked.
 
-The quack line on quackcheck.fun plots them all: REAL on the left, QUACKERY on the right, each dot a coin run through the same five signals.
+The quack line on usequackchecker.fun plots them all: REAL on the left, QUACKERY on the right, each dot a coin run through the same five signals.
 
 How it works:
 → every 15 minutes QUACK pulls new quantum-meta coins from DexScreener
@@ -115,12 +115,12 @@ If $QUACK keeps getting this kind of attention, that's the update we ship next.
 How it will work:
 → tag @UseQuackCheck under any coin's post, or under a project's own announcement
 → QUACK pulls the CA or the site link out of the post
-→ runs the same five signals as quackcheck.fun: schemes named, code, in the code, on-chain, buzzwords
+→ runs the same five signals as usequackchecker.fun: schemes named, code, in the code, on-chain, buzzwords
 → replies with the verdict, the Quack score (an estimate) and a link to the full lab report
 
 No copy-paste, no switching tabs. The check comes to the post.
 
-The engine is already live on quackcheck.fun. The bot is the next layer on top of it, and the realest-quantum board and badge come after.
+The engine is already live on usequackchecker.fun. The bot is the next layer on top of it, and the realest-quantum board and badge come after.
 
 Quantum tech, or quantum quackery? Soon you can ask under the post.
 ```
@@ -133,7 +133,7 @@ Paste any quantum coin, get REAL, PARTIAL or QUACKERY. QUACK reads the site, the
 
 $QUACK
 CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump
-quackcheck.fun
+usequackchecker.fun
 ```
 
 **Milstolpe och narrativet** (~460 tecken)

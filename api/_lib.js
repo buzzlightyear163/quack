@@ -3,7 +3,7 @@
 import crypto from 'node:crypto'
 import { scanText, mergeScans, repoLinks, codeCheck, verdict } from '../core.js'
 
-const UA = 'Mozilla/5.0 (compatible; QUACKcheck/1.0; +https://quackcheck.fun)'
+const UA = 'Mozilla/5.0 (compatible; QUACKcheck/1.0; +https://usequackchecker.fun)'
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com']
 
 export async function get(url, { timeout = 6000, max = 2_500_000, accept = '*/*', headers = {} } = {}) {
