@@ -75,7 +75,7 @@ Quantum tech, or quantum quackery?
 
 Svar 1 direkt under:
 ```text
-CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump
+CA: Dy1To3jWn7rZsxPkqx8LxKvsFiiE4ZZjnenUK6Lvpump
 
 This is the only one.
 ```
@@ -132,7 +132,7 @@ Quantum tech, or quantum quackery? Soon you can ask under the post.
 Paste any quantum coin, get REAL, PARTIAL or QUACKERY. QUACK reads the site, the GitHub and Solana so you don't have to.
 
 $QUACK
-CA: HUTquDjDJqe7JuMKF8j5T7GZYjLsJ4aM4ULH2MjPpump
+CA: Dy1To3jWn7rZsxPkqx8LxKvsFiiE4ZZjnenUK6Lvpump
 usequackchecker.fun
 ```
 
