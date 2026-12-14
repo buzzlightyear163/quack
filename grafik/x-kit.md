@@ -13,7 +13,7 @@ Alternativ:
 - DUCKTEST ($DUCK) – If it quacks… (samma ordvits, mer meme)
 
 Handle: @UseQuackCheck (valt)
-Domän: usequackchecker.fun (kopplad 14 dec, ersätter usequackchecker.fun)
+Domän: usequackchecker.fun (kopplad 14 dec, ersätter quackcheck.fun)
 Visningsnamn: QUACK
 
 **Kärnmening (postas inte):** QUACK is a checker for the quantum meta: paste a coin's CA and it reads the site, the GitHub and Solana to show whether the post-quantum claims are real.
