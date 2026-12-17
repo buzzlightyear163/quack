@@ -1,8 +1,8 @@
 Kategori: 5. Verktyg och checkers
 Tagline: Quantum tech, or quantum quackery?
-Plattform: pump.fun
-CA: [CA]   Domän: usequackchecker.fun   X: @UseQuackCheck
-Live: https://www.usequackchecker.fun (usequackchecker.fun skickas vidare till www) · reserv: https://quack-two-alpha.vercel.app
+Plattform: Flap (BNB Chain). Checkern läser coins på Solana och BNB Chain.
+CA: [CA]   Domän: quackcheck.fun   X: @UseQuackCheck
+Live: https://www.quackcheck.fun (quackcheck.fun skickas vidare till www) · reserv: https://quack-two-alpha.vercel.app
 
 # QUACK ($QUACK)
 
