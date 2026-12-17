@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QUACK · Quantum tech, or quantum quackery?</title>
-<meta name="description" content="Paste a CA from the quantum meta. QUACK reads the coin's site, its GitHub and Solana, and shows which post-quantum claims hold up: REAL, PARTIAL or QUACKERY.">
+<meta name="description" content="Paste a CA from the quantum meta. QUACK reads the coin's site, its GitHub and the chain (Solana or BNB Chain), and shows which post-quantum claims hold up: REAL, PARTIAL or QUACKERY.">
 <meta property="og:title" content="QUACK · Quantum tech, or quantum quackery?">
 <meta property="og:description" content="Paste a quantum-meta CA. QUACK reads the site, the GitHub and the chain: REAL, PARTIAL or QUACKERY.">
 <meta property="og:image" content="/og.jpg">
@@ -265,6 +265,8 @@ footer .fl2{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
 footer .fl2 a:hover{color:var(--text)}
 footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
 
+.net{display:inline-block;font:500 9.5px/1 "Martian Mono",monospace;letter-spacing:.06em;padding:3px 5px 2px;border:1px solid var(--line2);border-radius:5px;color:var(--mute);margin-right:7px;vertical-align:2px}
+.net.bsc{color:#F3BA2F;border-color:rgba(243,186,47,.38)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;transition:.25s;z-index:50;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .modal{position:fixed;inset:0;background:rgba(4,12,10,.78);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
@@ -339,7 +341,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
   </a>
   <nav class="nav"><a href="#check">Check</a><a href="#today">Checked today</a><a href="#signals">Signals</a><a href="#token">$QUACK</a></nav>
   <div class="r">
-    <span class="lamp mono" id="lamp"><i></i><span>connecting · DexScreener · GitHub · Solana</span></span>
+    <span class="lamp mono" id="lamp"><i></i><span>connecting · DexScreener · GitHub · chain</span></span>
     <button class="ca mono js-ca"><span>CA</span> posted here and on X at launch</button>
     <a class="buy js-buy" href="#token">Buy $QUACK</a>
   </div>
@@ -347,7 +349,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
 
 <main class="hero" id="check">
   <section>
-    <div class="eyebrow mono"><em>Quantum-meta checker</em> site · code · chain</div>
+    <div class="eyebrow mono"><em>Quantum-meta checker</em> Solana · BNB Chain</div>
     <h1>Quantum tech,<br>or quantum<br><span class="q">quackery?</span></h1>
     <p class="sub">Paste a CA from the quantum meta. QUACK reads the coin's site, its GitHub and the chain, and shows <b>which post-quantum claims hold up</b> before you ape.</p>
     <form class="run" id="form" autocomplete="off">
@@ -368,7 +370,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
   <article class="report" id="report" aria-live="polite">
     <div class="rp-head">
       <div class="av">SQL</div>
-      <div><div class="nm">$SQL<span>SQLANA</span></div><div class="ad mono">B2hc…5y3x · site: pqc.market</div></div>
+      <div><div class="nm">$SQL<span>SQLANA</span></div><div class="ad mono"><span class="net solana">SOL</span>B2hc…5y3x · site: pqc.market</div></div>
       <div class="when mono">lab report<br>example</div>
     </div>
     <div class="verdict">
@@ -406,7 +408,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
   <div class="sec-l"><div class="tag mono"><b>01</b> Checked today</div></div>
   <div class="sec-r">
     <h2>Every quantum coin from today, <em>checked.</em></h2>
-    <p class="lede">QUACK scans DexScreener for new quantum-meta coins on Solana and runs each one through the same five signals as the box above. Refreshed every 15 minutes.</p>
+    <p class="lede">QUACK scans DexScreener for new quantum-meta coins on Solana and BNB Chain and runs each one through the same five signals as the box above. Refreshed every 15 minutes.</p>
     <div class="tabs" id="tabs">
       <button class="on" data-f="ALL">All</button><button data-f="REAL">Real</button><button data-f="PARTIAL">Partial</button><button data-f="QUACKERY">Quackery</button>
       <span class="note mono" id="tnote"></span>
@@ -428,8 +430,8 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
         <ul><li><span class="ok mono">clear</span>Pushed in the last 30 days, five or more commits, not a fork.</li><li><span class="mid mono">weak</span>Stale, a fork, archived or a one-commit dump.</li><li><span class="bad mono">missing</span>No public repo linked.</li></ul></div>
       <div class="sg"><div class="no">03</div><div><h4>In the code</h4><p>The repo's source files and dependencies, read for the same schemes and for real PQ libraries (@noble/post-quantum, liboqs, PQClean).</p><div class="w mono">weight 25</div></div>
         <ul><li><span class="ok mono">clear</span>The schemes or a PQ library are in the code itself.</li><li><span class="mid mono">weak</span>Only the README mentions them.</li><li><span class="bad mono">missing</span>No post-quantum crypto in the files QUACK read.</li></ul></div>
-      <div class="sg"><div class="no">04</div><div><h4>On-chain</h4><p>Every Solana address on the site is looked up. A live program, or an attestation pinned in the coin's metadata, counts.</p><div class="w mono">weight 15</div></div>
-        <ul><li><span class="ok mono">clear</span>An executable program named on the site, or a PQ attestation in the metadata.</li><li><span class="mid mono">weak</span>The site claims on-chain verification, nothing found.</li><li><span class="bad mono">missing</span>Site only.</li></ul></div>
+      <div class="sg"><div class="no">04</div><div><h4>On-chain</h4><p>Every address on the site is looked up on the coin's chain. A live program on Solana, a contract on BNB Chain that's more than a token, or an attestation pinned in the coin's metadata, counts.</p><div class="w mono">weight 15</div></div>
+        <ul><li><span class="ok mono">clear</span>A program or contract named on the site is live, or a PQ attestation sits in the metadata.</li><li><span class="mid mono">weak</span>The site claims on-chain verification, nothing found.</li><li><span class="bad mono">missing</span>Site only.</li></ul></div>
       <div class="sg"><div class="no">05</div><div><h4>Buzzwords</h4><p>Hype phrases ("quantum encoded", "unhackable") counted against specifics: schemes, parameters, libraries.</p><div class="w mono">weight 10</div></div>
         <ul><li><span class="ok mono">clear</span>Specifics outnumber hype three to one.</li><li><span class="mid mono">weak</span>More hype than specifics.</li><li><span class="bad mono">missing</span>All hype, nothing specific behind it.</li></ul></div>
     </div>
@@ -467,7 +469,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
     <h2>Three verdicts. One estimate.</h2>
     <p class="lede">The verdict comes from fixed rules on the five signals. The Quack score is a weighting on top, and it's labelled as an estimate everywhere it shows.</p>
     <div class="scale">
-      <div class="r"><div class="vw">REAL</div><div class="rng mono">quack score 0–33</div><p>Names a real scheme, links a repo, and the code actually uses post-quantum crypto. Parameters or something live on Solana seal it.</p></div>
+      <div class="r"><div class="vw">REAL</div><div class="rng mono">quack score 0–33</div><p>Names a real scheme, links a repo, and the code actually uses post-quantum crypto. Parameters or something live on-chain seal it.</p></div>
       <div class="p"><div class="vw">PARTIAL</div><div class="rng mono">quack score 34–66</div><p>Some of it holds. Real schemes but no code, code that doesn't match the site, or a program on-chain with no scheme named.</p></div>
       <div class="q"><div class="vw">QUACKERY</div><div class="rng mono">quack score 67–100</div><p>No scheme named, no post-quantum code, nothing on-chain. Includes pure memes with "quantum" in the name, by design.</p></div>
     </div>
@@ -480,10 +482,10 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
       <div class="card">
         <h5>What's live, what's an estimate</h5>
         <ul class="live">
-          <li>Coin, metadata and pair (DexScreener, Solana RPC)<span class="ok mono">live</span></li>
+          <li>Coin, metadata and pair (DexScreener, Solana and BNB Chain RPC)<span class="ok mono">live</span></li>
           <li>Site, docs and JS read for schemes and buzzwords<span class="ok mono">live</span></li>
           <li>GitHub: repo, last push, commits, code<span class="ok mono">live</span></li>
-          <li>Addresses on the site checked on Solana<span class="ok mono">live</span></li>
+          <li>Addresses on the site checked on Solana or BNB Chain<span class="ok mono">live</span></li>
           <li>Checked today, every 15 min<span class="ok mono">live</span></li>
           <li>Verdict: fixed rules, no human<span class="ok mono">automatic</span></li>
           <li>Quack score<span class="mid mono">estimate</span></li>
@@ -499,7 +501,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
   <div class="sec-l"><div class="tag mono"><b>05</b> $QUACK</div></div>
   <div class="sec-r">
     <h2>The fees keep the lab open.</h2>
-    <p class="lede">$QUACK launches on pump.fun. Creator fees pay for the scans and buy back the token.</p>
+    <p class="lede">$QUACK launches on Flap, on BNB Chain. The fees pay for the scans and buy back the token.</p>
     <div class="tok">
       <div class="card">
         <h5>Where the creator fees go</h5>
@@ -508,7 +510,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
       <div class="card">
         <h5>Contract</h5>
         <div class="cabox mono"><span id="caText">Posted here and on X at launch.</span><button class="js-ca" hidden>Copy</button></div>
-        <div class="btns"><a class="buy js-buy" href="#token">Buy on pump.fun</a><a class="js-dex" href="#token">DexScreener</a><a class="js-x" href="#token">X</a></div>
+        <div class="btns"><a class="buy js-buy" href="#token">Buy on Flap</a><a class="js-dex" href="#token">DexScreener</a><a class="js-x" href="#token">X</a></div>
         <div class="next">
           <div><b>Next · Tag QUACK on X.</b> Reply with our handle under any coin's post and QUACK runs the check and answers in the thread with the verdict.</div>
           <div><b>Next · Realest quantum coins.</b> A standing board of every coin that ever checked REAL, ranked by how long it has held.</div>
@@ -524,11 +526,11 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
   <div class="sec-r">
     <h2>Questions.</h2>
     <div class="faq">
-      <details><summary>Is a QUACKERY verdict an accusation?</summary><p>No. It means QUACK found no named scheme, no post-quantum code and nothing on Solana. Those are automatic signals from public data, not a judgement of the team. A pure meme with "quantum" in its name lands there by design, and that can be fine. Just know what you're buying.</p></details>
+      <details><summary>Is a QUACKERY verdict an accusation?</summary><p>No. It means QUACK found no named scheme, no post-quantum code and nothing on-chain. Those are automatic signals from public data, not a judgement of the team. A pure meme with "quantum" in its name lands there by design, and that can be fine. Just know what you're buying.</p></details>
       <details><summary>Can a project fake REAL by pasting scheme names?</summary><p>Not with names alone. REAL needs a repo linked from the coin or its site, and the code in it has to use post-quantum crypto. Names on the site only get you PARTIAL.</p></details>
-      <details><summary>My project is real but got PARTIAL. What do I fix?</summary><p>Link your GitHub from the site or the coin's metadata, name the scheme with its parameters (ML-DSA-65, w=16), put your program ID on the site, and put your CA on the site too. The next check picks it up.</p></details>
+      <details><summary>My project is real but got PARTIAL. What do I fix?</summary><p>Link your GitHub from the site or the coin's metadata, name the scheme with its parameters (ML-DSA-65, w=16), put your program ID or contract address on the site, and put your CA on the site too. The next check picks it up.</p></details>
       <details><summary>Why does the site need to mention the CA?</summary><p>Anyone can launch a coin and link a real project's website and GitHub. If the tech checks out but the site never mentions the CA you pasted, QUACK says so and stops at PARTIAL, because the tech may belong to someone else.</p></details>
-      <details><summary>Does QUACK need my wallet?</summary><p>No. It reads public data only: the coin, its site, GitHub and Solana. Nothing to sign, nothing to connect.</p></details>
+      <details><summary>Does QUACK need my wallet?</summary><p>No. It reads public data only: the coin, its site, GitHub and the chain. Nothing to sign, nothing to connect.</p></details>
       <details><summary>Why does it sometimes say "GitHub busy"?</summary><p>GitHub allows about 60 reads an hour per visitor without a key, and a check uses four or five. QUACK then asks its own server instead. If both are busy, run the check again in a minute.</p></details>
       <details><summary>Is this financial advice?</summary><p>No. QUACK shows what it can and can't find. Real code doesn't make a coin go up, and a meme can run without any. Do your own research.</p></details>
     </div>
@@ -538,7 +540,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
 <footer>
   <a class="brand" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M61 57 C74 54 88 59 97 66 C100 69 98 73 94 73 C84 73 72 71 60 68 Z M58 72 C68 75 78 78 85 82 C88 84 86 88 82 88 C72 88 63 85 55 80 Z" fill="#FF8A3D"/><circle cx="43" cy="45" r="29" fill="none" stroke="#ECF1E6" stroke-width="15"/></svg><b>QUACK</b></a>
   <span>Quantum tech, or quantum quackery?</span>
-  <div class="fl2"><a href="#check">Check</a><a href="#today">Checked today</a><a class="js-x" href="#token">X</a><a class="js-buy" href="#token">pump.fun</a></div>
+  <div class="fl2"><a href="#check">Check</a><a href="#today">Checked today</a><a class="js-x" href="#token">X</a><a class="js-buy" href="#token">Flap</a></div>
   <div class="nfa mono">QUACK reads public data and shows automatic signals. It is not an audit, not an accusation and not financial advice. Verdicts can be wrong: a site can block readers, a repo can be private, code can live elsewhere.</div>
 </footer>
 
@@ -557,7 +559,7 @@ import * as Q from './core.js'
 const CONFIG = {
   ca: '', // $QUACK mint. Empty shows "posted here and on X at launch".
   x: 'https://x.com/UseQuackCheck',
-  site: 'usequackchecker.fun', // printed on share cards
+  site: 'quackcheck.fun', // printed on share cards
   dexscreener: '',        // optional, otherwise built from the CA
 }
 const FEES = [
@@ -574,7 +576,11 @@ const $$ = (s) => [...document.querySelectorAll(s)]
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const HEX = { REAL: '#5CE8C2', PARTIAL: '#A3A4FF', QUACKERY: '#FF8A3D' }
 const SIG = [['schemes', 'Schemes named'], ['code', 'Code'], ['inCode', 'In the code'], ['chain', 'On-chain'], ['buzz', 'Buzzwords']]
-const EXPLORERS = /(^|\.)(pump\.fun|dexscreener\.com|solscan\.io|birdeye\.so|axiom\.trade|gmgn\.ai|photon-sol\.tinyastro\.io|jup\.ag|raydium\.io|solana\.fm|explorer\.solana\.com|bullx\.io)$/i
+const EXPLORERS = /(^|\.)(pump\.fun|dexscreener\.com|solscan\.io|birdeye\.so|axiom\.trade|gmgn\.ai|photon-sol\.tinyastro\.io|jup\.ag|raydium\.io|solana\.fm|explorer\.solana\.com|bullx\.io|bscscan\.com|flap\.sh|four\.meme|pancakeswap\.finance|ave\.ai|debot\.ai|binance\.com)$/i
+// Where a coin lives: explorer links and a small chain tag
+const NET = { solana: { tag: 'SOL', token: 'https://solscan.io/token/', addr: 'https://solscan.io/account/' }, bsc: { tag: 'BNB', token: 'https://bscscan.com/token/', addr: 'https://bscscan.com/address/' } }
+const netOf = (a) => (/^0x[0-9a-fA-F]{40}$/.test(a || '') ? 'bsc' : 'solana')
+const netTag = (n) => `<span class="net ${n}">${NET[n].tag}</span>`
 const money = (n) => n == null ? '—' : n >= 1e9 ? '$' + (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? '$' + (n / 1e3).toFixed(0) + 'K' : '$' + Math.round(n)
 const ageOf = (t) => { if (!t) return '—'; const h = (Date.now() - t) / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + 'm' : h < 48 ? Math.round(h) + 'h' : Math.round(h / 24) + 'd' }
 const hhmm = (d) => new Date(d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -582,7 +588,7 @@ const initials = (s) => esc(String(s || '?').replace(/^\$/, '').slice(0, 4).toUp
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800) }
 
 // ----- CONFIG wiring -----
-const buyUrl = (ca) => `https://pump.fun/coin/${ca}` // $QUACK is on pump.fun
+const buyUrl = (ca) => `https://flap.sh/bnb/${ca}` // $QUACK is on Flap (BNB Chain)
 ;(function wire() {
   const ca = CONFIG.ca.trim()
   $$('.js-ca').forEach((b) => {
@@ -594,7 +600,7 @@ const buyUrl = (ca) => `https://pump.fun/coin/${ca}` // $QUACK is on pump.fun
   })
   if (ca) $('#caText').textContent = ca
   $$('.js-buy').forEach((a) => { if (ca) { a.href = buyUrl(ca); a.target = '_blank'; a.rel = 'noopener' } })
-  $$('.js-dex').forEach((a) => { const u = CONFIG.dexscreener || (ca ? `https://dexscreener.com/solana/${ca}` : ''); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener' } else a.hidden = true })
+  $$('.js-dex').forEach((a) => { const u = CONFIG.dexscreener || (ca ? `https://dexscreener.com/bsc/${ca}` : ''); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener' } else a.hidden = true })
   $$('.js-x').forEach((a) => { if (CONFIG.x) { a.href = CONFIG.x; a.target = '_blank'; a.rel = 'noopener' } else a.hidden = true })
   $('#flow').innerHTML = FEES.map(([p, t, d, next]) => `<div class="fl"><div class="pc">${p}%</div><div><b>${esc(t)}${next ? '<span class="nx mono">NEXT</span>' : ''}</b><small>${esc(d)}</small></div></div>`).join('')
 })()
@@ -616,8 +622,9 @@ const browserGh = {
 function parse(raw) {
   const t = raw.trim()
   if (!t) return null
-  const looksUrl = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(t) && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(t)
-  const mints = t.match(/[1-9A-HJ-NP-Za-km-z]{32,44}/g)
+  const looksUrl = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(t) && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(t) && !/^0x[0-9a-fA-F]{40}$/.test(t)
+  const evm = t.match(/0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/g)
+  const mints = evm || t.match(/[1-9A-HJ-NP-Za-km-z]{32,44}/g)
   const mint = mints ? mints[mints.length - 1] : null
   if (looksUrl) {
     const url = /^https?:\/\//i.test(t) ? t : 'https://' + t
@@ -632,7 +639,7 @@ function parse(raw) {
 
 // ----- the check -----
 let runId = 0
-const STEPS = ['Reading the coin', 'Reading the site and its JS', 'Reading the GitHub', 'Checking addresses on Solana', 'Weighing five signals']
+const STEPS = ['Reading the coin', 'Reading the site and its JS', 'Reading the GitHub', 'Checking addresses on-chain', 'Weighing five signals']
 function loading(i) {
   $('#report').innerHTML = `<div class="rp-head"><div class="av">…</div><div><div class="nm">Running check</div><div class="ad mono">public data only · nothing to sign</div></div><div class="when mono">lab report<br>${hhmm(Date.now())}</div></div>
     <ul class="steps">${STEPS.map((s, k) => `<li class="${k < i ? 'done' : k === i ? 'on' : ''}"><i></i>${s}</li>`).join('')}</ul>`
@@ -642,7 +649,7 @@ function setStep(i) { $$('#report .steps li').forEach((li, k) => { li.className 
 async function run(raw, opts = {}) {
   const inp = parse(raw)
   const err = $('#err')
-  if (!inp) { err.hidden = false; err.textContent = 'Paste a Solana CA, a project site or a GitHub link.'; return }
+  if (!inp) { err.hidden = false; err.textContent = 'Paste a CA (Solana or BNB Chain), a project site or a GitHub link.'; return }
   err.hidden = true
   const id = ++runId
   const ui = !opts.example // the example loads quietly behind the static sample
@@ -709,7 +716,8 @@ function render(d) {
   const c = d.coin || {}
   const tt = title(d)
   const where = []
-  if (c.mint) where.push(`<a href="https://solscan.io/token/${esc(c.mint)}" target="_blank" rel="noopener">${esc(Q.short(c.mint))}</a>`)
+  const net = c.chain || (c.mint ? netOf(c.mint) : null)
+  if (c.mint) where.push(`${netTag(net)}<a href="${NET[net].token}${esc(c.mint)}" target="_blank" rel="noopener">${esc(Q.short(c.mint))}</a>`)
   if (d.site && d.site.host) where.push('site: ' + `<a href="${esc(d.site.final || d.site.url)}" target="_blank" rel="noopener">${esc(d.site.host)}</a>`)
   else if (d.hasSite === false && c.mint) where.push('no site linked')
   const av = c.image ? `<img src="${esc(c.image)}" alt="" onerror="this.remove()">` : initials(tt.t)
@@ -718,7 +726,7 @@ function render(d) {
     let v = ''
     if (k === 'schemes' && s.chips && s.chips.length) v = s.chips.map((x) => `<code>${esc(x)}</code>`).join('')
     else if (k === 'code' && s.url) v = `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.v.split(' · ')[0])}</a>${esc(s.v.slice(s.v.split(' · ')[0].length))}`
-    else if (k === 'chain' && s.addr) v = `Program <a href="https://solscan.io/account/${esc(s.addr)}" target="_blank" rel="noopener" class="mono" style="font-size:11px">${esc(Q.short(s.addr))}</a> named on the site is live on Solana.`
+    else if (k === 'chain' && s.addr) v = esc(s.v).replace(esc(Q.short(s.addr)), `<a href="${NET[s.net || netOf(s.addr)].addr}${esc(s.addr)}" target="_blank" rel="noopener" class="mono" style="font-size:11px">${esc(Q.short(s.addr))}</a>`)
     else v = esc(s.v || '')
     const ev = (k === 'schemes' && s.s !== 'bad' && s.evidence) || (k === 'buzz' && s.s === 'bad' && s.evidence) ? `<span class="ev mono">found: “${esc((s.evidence || '').slice(0, 140))}”</span>` : ''
     return `<li><span class="n mono">0${i + 1}</span><span class="l">${l}</span><span class="v">${v}${ev}</span><span class="s mono ${s.s}">${esc(s.tag)}</span></li>`
@@ -898,7 +906,7 @@ function drawTable() {
   if (!list.length) { $('#tbl').innerHTML = `<div class="tbl-empty">${today.coins.length ? 'Nothing with this verdict right now.' : 'No quantum coins in this window yet.'}</div>`; return }
   $('#tbl').innerHTML = `<div class="row h"><span>Coin</span><span>Verdict</span><span>Signals</span><span>Quack · est.</span><span>MC</span><span>Age</span><span></span></div>` +
     shown.map((c) => `<div class="row" data-ca="${esc(c.mint)}">
-      <div class="coin"><div class="av">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy" onerror="this.remove()">` : initials(c.symbol)}</div><div><b>$${esc(c.symbol)} <span style="color:var(--mute);font-weight:500">${esc(c.name)}</span></b><small>${esc(c.headline)}</small></div></div>
+      <div class="coin"><div class="av">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy" onerror="this.remove()">` : initials(c.symbol)}</div><div><b>${netTag(c.chain || netOf(c.mint))}$${esc(c.symbol)} <span style="color:var(--mute);font-weight:500">${esc(c.name)}</span></b><small>${esc(c.headline)}</small></div></div>
       <span class="vt ${c.verdict}">${c.verdict}</span>
       <span class="pips">${SIG.map(([k, l]) => `<i class="${c.s[k]}" title="${l}: ${c.s[k]}"></i>`).join('')}</span>
       <span class="sc">${c.score}<small> /100</small></span>

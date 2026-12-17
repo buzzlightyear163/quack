@@ -1,4 +1,4 @@
-// GET /api/today → every quantum-meta coin on Solana from the last 24 h, checked with the same rules.
+// GET /api/today → every quantum-meta coin on Solana and BNB Chain from the last 24 h, checked with the same rules.
 // Cached at the edge for 15 minutes, so DexScreener, the RPC and GitHub see one scan per region.
 import { getJson, pairInfo, full, pool } from './_lib.js'
 
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     const by = new Map()
     for (const p of pairs) {
       const b = p.baseToken
-      if (p.chainId !== 'solana' || !b || !b.address) continue
+      if ((p.chainId !== 'solana' && p.chainId !== 'bsc') || !b || !b.address) continue
       if (!p._watch && !NAME.test(`${b.name} ${b.symbol}`)) continue
       const prev = by.get(b.address)
       if (!prev || (p.volume?.h24 || 0) > (prev.volume?.h24 || 0)) by.set(b.address, { ...p, _watch: p._watch || prev?._watch })
@@ -28,14 +28,18 @@ export default async function handler(req, res) {
     let window = 24
     let picked = within(24)
     if (picked.length < 10) { window = 72; picked = within(72) }
-    picked = picked.sort((a, b) => (b.volume?.h24 || 0) - (a.volume?.h24 || 0)).slice(0, 32)
+    // Up to 32 coins: the busiest BNB Chain coins get up to 8 seats, Solana fills the rest.
+    const byVol = (a, b) => (b.volume?.h24 || 0) - (a.volume?.h24 || 0)
+    const bsc = picked.filter((p) => p.chainId === 'bsc').sort(byVol).slice(0, 8)
+    const sol = picked.filter((p) => p.chainId !== 'bsc').sort(byVol).slice(0, 32 - bsc.length)
+    picked = [...sol, ...bsc].sort(byVol)
 
     const rows = await pool(picked, 6, async (p) => {
       const pair = pairInfo(p)
       const r = await full({ ca: pair.mint }, { pair, site: { bundles: 6, docs: 2, timeout: 5000 } })
       const v = r.result
       return {
-        mint: pair.mint, name: pair.name, symbol: pair.symbol, image: pair.image || r.coin?.image || null,
+        chain: pair.chain, mint: pair.mint, name: pair.name, symbol: pair.symbol, image: pair.image || r.coin?.image || null,
         mcap: pair.mcap, vol: pair.vol, created: pair.created, dex: pair.dex,
         site: r.site?.host || null, repo: r.code?.found ? r.code.repo : null,
         verdict: v.verdict, score: v.score, clear: v.clear, headline: v.headline,

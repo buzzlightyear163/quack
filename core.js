@@ -178,6 +178,8 @@ const GH_SKIP = new Set(['solana-labs', 'solana-foundation', 'anza-xyz', 'metapl
   'popperjs', 'swiper', 'nolimits4web', 'juliangarnier', 'chartjs', 'tradingview', 'd3', 'uuidjs', 'ai', 'openai', 'anthropics', 'getsentry',
   'posthog', 'segmentio', 'stripe', 'supabase', 'firebase', 'apollographql', 'graphql', 'socketio', 'mapbox', 'leaflet', 'highlightjs',
   'prismjs', 'markedjs', 'remarkjs', 'unifiedjs', 'jestjs', 'facebookincubator', 'jsdom', 'nodejs', 'npm', 'yarnpkg', 'pnpm', 'denoland',
+  'openzeppelin', 'web3', 'uniswap', 'pancakeswap', 'bnb-chain', 'binance-chain', 'bnb48club', 'ethereum', 'foundry-rs', 'nomicfoundation',
+  'metamask', 'trustwallet', 'smartcontractkit', 'safe-global', 'four-meme', 'flap-sh',
   'oven-sh', 'evanw', 'swc-project', 'gatsbyjs', 'withastro', 'remix-run', 'nuxt', 'privy-io', 'dynamic-labs', 'coinbase', 'metamask',
   'magiclabs', 'web3auth', 'helius-labs', 'triton-one', 'jito-labs', 'jito-foundation', 'orca-so', 'meteoraag', 'drift-labs', 'pyth-network',
   'switchboard-xyz', 'wormhole-foundation', 'certusone', 'lifinance', 'uniswap', 'dexscreener', 'birdeye-so'])
@@ -312,6 +314,7 @@ export function verdict(input) {
   const scan = input.scan || emptyScan()
   const code = input.code || { found: false }
   const chain = input.chain || { programs: [], attestation: [], claims: 0 }
+  const where = NET[chain.net] || 'the chain'
   const ids = Object.keys(scan.schemes)
   const real = ids.length
   const hype = hypeCount(scan)
@@ -357,10 +360,12 @@ export function verdict(input) {
   }
 
   // 04 on-chain
-  if (chain.programs && chain.programs.length) sig.chain = { s: 'ok', tag: 'executable', v: `Program ${short(chain.programs[0])} named on the site is live on Solana.`, addr: chain.programs[0] }
+  if (chain.programs && chain.programs.length) sig.chain = chain.net === 'bsc'
+    ? { s: 'ok', tag: 'deployed', v: `Contract ${short(chain.programs[0])} named on the site is deployed on BNB Chain.`, addr: chain.programs[0], net: 'bsc' }
+    : { s: 'ok', tag: 'executable', v: `Program ${short(chain.programs[0])} named on the site is live on Solana.`, addr: chain.programs[0], net: 'solana' }
   else if (chain.attestation && chain.attestation.length) sig.chain = { s: 'ok', tag: 'attested', v: `The coin's metadata carries a “${chain.attestation[0]}” field.` }
   else if (scan.chainClaims) sig.chain = { s: 'mid', tag: 'claimed', v: 'The site talks about on-chain verification, but QUACK found no program or proof.' }
-  else sig.chain = { s: 'bad', tag: 'site only', v: 'No program, memo or proof on Solana that QUACK could find.' }
+  else sig.chain = { s: 'bad', tag: 'site only', v: `No program, contract or proof on ${where} that QUACK could find.` }
 
   // 05 buzzwords
   const top = Object.entries(scan.buzz).sort((a, b) => b[1].n - a[1].n)[0]
@@ -385,12 +390,14 @@ export function verdict(input) {
   const score = Math.round(band[0] + (raw / 100) * (band[1] - band[0]))
   const clear = Object.values(sig).filter((x) => x.s === 'ok').length
 
-  const head = borrowed ? 'Real tech on the site, but the site never mentions this CA. It may belong to another project.' : headline(v, sig, input, top)
+  const head = borrowed ? 'Real tech on the site, but the site never mentions this CA. It may belong to another project.' : headline(v, sig, input, top, where)
   return { verdict: v, score, clear, signals: sig, headline: head, borrowed, hype, spec }
 }
 
-function headline(v, sig, input, top) {
-  if (v === 'REAL') return 'Names real schemes, ships code that uses them' + (sig.chain.s === 'ok' ? ', and points to something live on Solana.' : '.')
+const NET = { solana: 'Solana', bsc: 'BNB Chain' }
+
+function headline(v, sig, input, top, where = 'the chain') {
+  if (v === 'REAL') return 'Names real schemes, ships code that uses them' + (sig.chain.s === 'ok' ? `, and points to something live on ${where}.` : '.')
   if (v === 'QUACKERY') {
     if (!input.hasSite) return 'Quantum in the name. No site, no scheme, no code that QUACK could find.'
     if (top && sig.buzz.s === 'bad') return `Says “${top[0]}”, names no scheme, and ${sig.code.s === 'bad' ? 'links no code.' : 'its code has no post-quantum crypto in it.'}`
@@ -401,7 +408,7 @@ function headline(v, sig, input, top) {
   if (named && sig.inCode.s === 'mid') return 'Names real schemes. They show up in the README, not in the code.'
   if (named && sig.inCode.s === 'bad') return 'Names real schemes and has a repo, but the code doesn’t use them.'
   if (!named && sig.inCode.s === 'ok') return 'The code uses post-quantum crypto, but the site never says which.'
-  if (!named && sig.chain.s === 'ok') return 'Something is live on Solana, but no scheme is named and no code is linked.'
+  if (!named && sig.chain.s === 'ok') return `Something is live on ${where}, but no scheme is named and no code is linked.`
   if (named && sig.inCode.s === 'ok') return 'Real schemes and code that uses them, but the code looks stale or thin.'
   return 'Some signals hold, some don’t.'
 }

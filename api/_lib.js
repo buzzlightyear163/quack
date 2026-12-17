@@ -1,10 +1,11 @@
-// Server side of QUACK: reads a coin (DexScreener + Solana RPC + its metadata), its site and the chain.
+// Server side of QUACK: reads a coin on Solana or BNB Chain (DexScreener + RPC + its metadata), its site and the chain.
 // The rules themselves live in ../core.js, shared with the page.
 import crypto from 'node:crypto'
 import { scanText, mergeScans, repoLinks, codeCheck, verdict } from '../core.js'
 
-const UA = 'Mozilla/5.0 (compatible; QUACKcheck/1.0; +https://usequackchecker.fun)'
+const UA = 'Mozilla/5.0 (compatible; QUACKcheck/1.0; +https://quackcheck.fun)'
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com']
+const BSC_RPCS = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.binance.org']
 
 export async function get(url, { timeout = 6000, max = 2_500_000, accept = '*/*', headers = {} } = {}) {
   const ctl = new AbortController()
@@ -39,9 +40,9 @@ export async function getJson(url, opts = {}) {
   return JSON.parse(r.text)
 }
 
-export async function rpc(method, params) {
+export async function rpc(method, params, urls = RPCS) {
   let last
-  for (const u of RPCS) {
+  for (const u of urls) {
     try {
       const ctl = new AbortController()
       const t = setTimeout(() => ctl.abort(), 7000)
@@ -55,6 +56,29 @@ export async function rpc(method, params) {
     }
   }
   throw last || new Error('rpc failed')
+}
+
+/** JSON-RPC batch on BNB Chain. calls = [[method, params], ...] → results in the same order (null where a call failed). */
+export async function evmBatch(calls) {
+  if (!calls.length) return []
+  let last
+  for (const u of BSC_RPCS) {
+    try {
+      const ctl = new AbortController()
+      const t = setTimeout(() => ctl.abort(), 7000)
+      const body = calls.map(([method, params], id) => ({ jsonrpc: '2.0', id, method, params }))
+      const r = await fetch(u, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      clearTimeout(t)
+      const j = await r.json()
+      if (!Array.isArray(j)) throw new Error('no batch')
+      const out = new Array(calls.length).fill(null)
+      for (const x of j) if (x && typeof x.id === 'number' && !x.error) out[x.id] = x.result
+      return out
+    } catch (e) {
+      last = e
+    }
+  }
+  throw last || new Error('bsc rpc failed')
 }
 
 // ---------- base58 + PDA (no dependencies) ----------
@@ -108,6 +132,10 @@ export const isAddress = (s) => {
   if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s || '')) return false
   try { return b58decode(s).length === 32 } catch { return false }
 }
+export const isEvm = (s) => /^0x[0-9a-fA-F]{40}$/.test(s || '')
+/** 'solana' | 'bsc' | null */
+export const chainOf = (s) => (isEvm(s) ? 'bsc' : isAddress(s) ? 'solana' : null)
+export const isCA = (s) => !!chainOf(s)
 
 // ---------- coin ----------
 const META_PID = 'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s'
@@ -174,8 +202,33 @@ export async function metadata(mint) {
   return out
 }
 
-export async function dex(mint) {
-  const pairs = await getJson(`https://api.dexscreener.com/tokens/v1/solana/${mint}`, { timeout: 6000 })
+// ABI string (or bytes32) from an eth_call result
+function abiStr(hex) {
+  if (typeof hex !== 'string' || hex.length < 66) return null
+  const b = Buffer.from(hex.slice(2), 'hex')
+  try {
+    if (b.length >= 96) {
+      const off = Number(b.readBigUInt64BE(24)), len = Number(b.readBigUInt64BE(off + 24))
+      if (off + 32 + len <= b.length && len < 200) return b.slice(off + 32, off + 32 + len).toString('utf8').replace(/\0+/g, '').trim() || null
+    }
+    return b.slice(0, 32).toString('utf8').replace(/\0+/g, '').trim() || null
+  } catch { return null }
+}
+
+/** A BEP-20 on BNB Chain: is there a contract, and what does it call itself? */
+export async function evmMeta(addr) {
+  const [code, name, symbol] = await evmBatch([
+    ['eth_getCode', [addr, 'latest']],
+    ['eth_call', [{ to: addr, data: '0x06fdde03' }, 'latest']],
+    ['eth_call', [{ to: addr, data: '0x95d89b41' }, 'latest']],
+  ])
+  const exists = typeof code === 'string' && code.length > 2
+  const n = abiStr(name), sy = abiStr(symbol)
+  return { exists, isMint: exists && !!(n || sy), program: exists ? 'BEP-20' : null, name: n, symbol: sy, mintAuthority: null, json: null }
+}
+
+export async function dex(mint, chain = 'solana') {
+  const pairs = await getJson(`https://api.dexscreener.com/tokens/v1/${chain}/${mint}`, { timeout: 6000 })
   if (!Array.isArray(pairs) || !pairs.length) return null
   const p = pairs.slice().sort((a, b) => (b.liquidity?.usd || 0) + (b.volume?.h24 || 0) - (a.liquidity?.usd || 0) - (a.volume?.h24 || 0))[0]
   const info = pairs.map((x) => x.info).find(Boolean) || {}
@@ -184,6 +237,7 @@ export async function dex(mint) {
 
 export function pairInfo(p, info = p.info || {}) {
   return {
+    chain: p.chainId === 'bsc' ? 'bsc' : 'solana',
     mint: p.baseToken?.address,
     name: p.baseToken?.name,
     symbol: p.baseToken?.symbol,
@@ -201,7 +255,7 @@ export function pairInfo(p, info = p.info || {}) {
 }
 
 // ---------- site ----------
-const SOCIAL = /(^|\.)(x\.com|twitter\.com|t\.me|telegram\.me|discord\.gg|discord\.com|pump\.fun|dexscreener\.com|birdeye\.so|solscan\.io|axiom\.trade|photon-sol\.tinyastro\.io|gmgn\.ai|jup\.ag|raydium\.io|instagram\.com|tiktok\.com|youtube\.com|youtu\.be|github\.com|linktr\.ee|medium\.com)$/i
+const SOCIAL = /(^|\.)(x\.com|twitter\.com|t\.me|telegram\.me|discord\.gg|discord\.com|pump\.fun|dexscreener\.com|birdeye\.so|solscan\.io|bscscan\.com|flap\.sh|four\.meme|pancakeswap\.finance|ave\.ai|debot\.ai|binance\.com|axiom\.trade|photon-sol\.tinyastro\.io|gmgn\.ai|jup\.ag|raydium\.io|instagram\.com|tiktok\.com|youtube\.com|youtu\.be|github\.com|linktr\.ee|medium\.com)$/i
 export function pickSite(urls) {
   for (const u of urls || []) {
     try {
@@ -347,6 +401,38 @@ export async function programs(addrs) {
   return found
 }
 
+// BNB Chain: contracts every site names (stablecoins, routers, launchpads) don't count as the project's own.
+const EVM_KNOWN = new Set([
+  '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c', '0x55d398326f99059ff775485246999027b3197955', '0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d',
+  '0xe9e7cea3dedca5984780bafc599bd69add087d56', '0x10ed43c718714eb63d5aa57b78b54704e256024e', '0xca143ce32fe78f1f7019d7d551a6402fc5350c73',
+  '0x13f4ea83d0bd40e75c8222255bc855a974568dd4', '0x1a0a18ac4becddbd6389559687d1a73d8927e416', '0x5c952063c7fc8610ffdb798152d69f0b9550762b',
+  '0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0', '0x5418f7e8ff90354db0ecd48c8b710219244eb3c5', '0x000000000000000000000000000000000000dead',
+  '0x0000000000000000000000000000000000000000', '0x2170ed0880ac9a755fd29b2688956bd959f933f8', '0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c',
+  '0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82', '0xca11bde05977b3631167028862be2a173976ca11', '0x000000000022d473030f116ddee9f6b43ac78ba3',
+])
+export function evmAddresses(texts, exclude = []) {
+  const ex = new Set(exclude.map((x) => String(x).toLowerCase()))
+  const out = []
+  for (const t of texts) {
+    const re = /(?<![0-9a-zA-Z])0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/g
+    let m
+    while ((m = re.exec(t || '')) && out.length < 40) {
+      const a = m[0].toLowerCase()
+      if (ex.has(a) || EVM_KNOWN.has(a) || out.includes(a)) continue
+      out.push(a)
+    }
+  }
+  return out
+}
+/** Contracts on BNB Chain that are more than a token: code at the address, and no symbol() answer. */
+export async function evmContracts(addrs) {
+  if (!addrs.length) return []
+  const list = addrs.slice(0, 40)
+  let r
+  try { r = await evmBatch(list.flatMap((a) => [['eth_getCode', [a, 'latest']], ['eth_call', [{ to: a, data: '0x95d89b41' }, 'latest']]])) } catch { return [] }
+  return list.filter((a, i) => typeof r[2 * i] === 'string' && r[2 * i].length > 2 && !abiStr(r[2 * i + 1]))
+}
+
 const STD_KEYS = new Set(['name', 'symbol', 'description', 'image', 'showname', 'createdon', 'twitter', 'website', 'telegram', 'discord', 'extensions', 'properties', 'attributes', 'external_url', 'animation_url', 'seller_fee_basis_points', 'collection', 'creators', 'files', 'category', 'tags'])
 export function attestation(json) {
   if (!json || typeof json !== 'object') return []
@@ -358,14 +444,16 @@ export function attestation(json) {
 export async function read({ ca, url }, opts = {}) {
   const out = { ca: ca || null, input: url || null, coin: null, site: null, hasSite: false, hasText: false, scan: null, chain: null, repos: [] }
   let websites = [], socials = [], meta = null, d = null
+  const net = ca ? chainOf(ca) : null
   if (ca) {
-    const [dr, mr] = await Promise.allSettled([opts.pair ? Promise.resolve(opts.pair) : dex(ca), metadata(ca)])
+    const [dr, mr] = await Promise.allSettled([opts.pair ? Promise.resolve(opts.pair) : dex(ca, net), net === 'bsc' ? evmMeta(ca) : metadata(ca)])
     d = dr.status === 'fulfilled' ? dr.value : null
     meta = mr.status === 'fulfilled' ? mr.value : null
     const j = (meta && meta.json) || {}
     websites = [...(d?.websites || []), j.website, j.external_url].filter((x) => typeof x === 'string' && x)
     socials = [...(d?.socials || []), j.twitter, j.telegram].filter((x) => typeof x === 'string' && x)
     out.coin = {
+      chain: net,
       mint: ca,
       name: d?.name || meta?.name || j.name || null,
       symbol: d?.symbol || meta?.symbol || j.symbol || null,
@@ -399,16 +487,23 @@ export async function read({ ca, url }, opts = {}) {
   if (meta?.json) linkBag.push(JSON.stringify(meta.json).slice(0, 20000))
   const ghInput = url && /^https?:\/\/(www\.)?github\.com\//i.test(url)
   const words = [site?.host?.replace(/^www\./, '').split('.')[0], out.coin?.symbol, ...(out.coin?.name || '').split(/\s+/)]
-    .filter((w) => w && w.length >= 3).map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter((w) => w.length >= 3 && !/^(the|coin|token|quantum|post|resistant|proof|solana|sol)$/.test(w))
+    .filter((w) => w && w.length >= 3).map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter((w) => w.length >= 3 && !/^(the|coin|token|quantum|post|resistant|proof|solana|sol|bnb|bsc|chain)$/.test(w))
   const fromCode = site?.ok ? repoLinks(site.codeText.slice(0, 3_000_000)).filter((l) => words.some((w) => (l.owner + ' ' + (l.repo || '')).toLowerCase().includes(w))) : []
   const seen = new Set()
   out.repos = (ghInput ? repoLinks([url]) : [...repoLinks(linkBag), ...fromCode]).filter((l) => { const k = (l.owner + '/' + (l.repo || '')).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true }).slice(0, 4)
   // Does the site mention this coin at all? A meme can link a real project's site.
-  out.siteLinked = ca && site && site.ok ? [site.final, site.url, site.text, site.docsText, site.codeText, ...(site.links || [])].some((t) => (t || '').includes(ca)) : null
+  // EVM addresses are case-insensitive (sites mix checksum and lower case).
+  const needle = net === 'bsc' ? (ca || '').toLowerCase() : ca
+  out.siteLinked = ca && site && site.ok ? [site.final, site.url, site.text, site.docsText, site.codeText, ...(site.links || [])].some((t) => (net === 'bsc' ? (t || '').toLowerCase() : t || '').includes(needle)) : null
 
   // Only addresses a human can read on the site or its docs. JS bundles are full of other apps' program IDs.
-  const addrs = site?.ok && !ghInput ? addresses([site.text, site.docsText], [ca].filter(Boolean)) : []
-  out.chain = { programs: await programs(addrs), attestation: attestation(meta?.json), claims: out.scan.chainClaims, scanned: addrs.length }
+  // A Solana coin is checked on Solana, a BNB coin on BNB Chain, a bare site or repo on both.
+  const visibleTexts = [site?.text, site?.docsText]
+  const solAddrs = site?.ok && !ghInput && net !== 'bsc' ? addresses(visibleTexts, [ca].filter(Boolean)) : []
+  const evmAddrs = site?.ok && !ghInput && net !== 'solana' ? evmAddresses(visibleTexts, [ca].filter(Boolean)) : []
+  const [solFound, evmFound] = await Promise.all([programs(solAddrs), evmContracts(evmAddrs)])
+  const found = solFound.length ? solFound : evmFound
+  out.chain = { net: solFound.length ? 'solana' : evmFound.length ? 'bsc' : net, programs: found, attestation: attestation(meta?.json), claims: out.scan.chainClaims, scanned: solAddrs.length + evmAddrs.length }
   return out
 }
 
