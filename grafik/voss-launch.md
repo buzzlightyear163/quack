@@ -66,6 +66,6 @@ x.com/UseQuackCheck
 
 ## Svar under (48)
 ```text
-CA: Dy1To3jWn7rZsxPkqx8LxKvsFiiE4ZZjnenUK6Lvpump
+CA: [CA]
 ```
 
