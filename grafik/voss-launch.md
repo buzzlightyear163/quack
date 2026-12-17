@@ -1,66 +1,69 @@
-# QUACK – launch-inlägg från Voss Dev
+# QUACK – launch-inlägg från Voss Dev (BNB Chain, Flap)
 
-Kärnmening: QUACK checks a quantum-meta coin's site, GitHub and Solana and tells you if its post-quantum claims hold: REAL, PARTIAL or QUACKERY.
+Kärnmening: QUACK checks a quantum coin on BNB Chain or Solana, its site, GitHub and the chain, and tells you if its post-quantum claims hold: REAL, PARTIAL or QUACKERY.
 
-Siffrorna i B kommer från QUACK:s scan 14 dec 20:46 (senaste 24 h).
+Siffrorna kommer från QUACK:s scan 17 dec kl. 10:35 (senaste 24 h): 8 quantum-coins på BNB Chain, alla QUACKERY; 3 heter FIRST QUANTUM PROOF TOKEN; 2 QRL-kopior på Solana fick PARTIAL.
 
-## Variant A – Varför jag byggde det (1182 tecken)
+## Variant A – Trench-läget på BNB (1159 tecken)
 ```text
-The quantum meta puts out a new coin every hour, and most of them sell quantum security. I wanted a fast way to see which ones can back it up.
+The quantum meta is on BNB Chain now too. In the last 24 hours QUACK picked up 8 quantum coins on Flap, four.meme and PancakeSwap. Not one of them has a site, a named scheme or a single line of code.
 
-QUACK is that check. Paste a CA and it reads the coin's site, its GitHub and Solana, then gives one verdict: REAL, PARTIAL or QUACKERY.
+I built QUACK for exactly this. Paste a CA from BNB Chain or Solana, and it reads the coin's site, its GitHub and the chain before it gives a verdict: REAL, PARTIAL or QUACKERY.
 
-What it looks at:
-→ Schemes: does the project name a real one, like ML-DSA, SLH-DSA, Falcon or XMSS?
-→ Code: is there a repo, when was the last commit, and does the code use the scheme?
-→ On-chain: is anything live on Solana, or does it all stop at the website?
-→ Buzzwords: "quantum encrypted" with nothing behind it counts against the coin
+What it weighs:
+→ Is a real post-quantum scheme named, like ML-DSA, SLH-DSA, Falcon or XMSS?
+→ Is there a repo, how old is the last commit, and does the code use the scheme?
+→ Does the site point to a contract or program that's actually deployed?
+→ Is "quantum encrypted" the whole story?
 
-A year into building on Solana, this is the hardest meta I've seen for telling real projects from costumes. Now it takes a few seconds.
+Three of those 8 BNB coins are called FIRST QUANTUM PROOF TOKEN. QUACK couldn't find the proof.
 
-$QUACK is the coin behind it, on pump.fun.
+$QUACK is on Flap.
 
-Before you trust it: QUACK is read-only. No wallet, nothing to sign, and each report links the site, repo and program it read. If it gets traction, dex gets paid and my dev supply gets locked, and I'll host an X Space on how the verdicts work.
+What you can verify yourself: QUACK is read-only, so there's no wallet to connect and nothing to sign, and every report links what it read, down to the contract on BscScan. If $QUACK gets traction, dex gets paid and my dev supply gets locked.
 
-Run your bags through it and tell me which verdict surprised you.
+Paste the next quantum coin you see on BNB and post its verdict under this.
 
-usequackchecker.fun
+quackcheck.fun
 x.com/UseQuackCheck
 ```
 
-## Variant B – Dagens siffror (1074 tecken)
+## Variant B – Byggaren (1167 tecken)
 ```text
-In the last 24 hours, 32 coins on Solana sold some version of quantum security. Only 2 of them checked out.
+A year of building on Solana taught me how narrative metas go: the name shows up long before the tech does. Quantum is the clearest case I've seen, and it has spread to BNB Chain.
 
-I built QUACK to find those 2 without reading 32 websites. Paste a CA and it checks the site, the GitHub and Solana, then says REAL, PARTIAL or QUACKERY.
+So QUACK reads both chains. Paste a Solana or BNB CA, or the project's site, and see in seconds whether its post-quantum claims hold up.
 
-Some of what it caught today:
-→ 9 coins named Quantum Resistant Ledger. 7 of them link theqrl.org and QRL's real GitHub, and that site doesn't mention any of their CAs. The tech is real. It just may not belong to these coins.
-→ 2 coins with ML-DSA-44 as the ticker, a real NIST signature scheme. Neither has a site or a single line of code.
+How the verdict works:
+→ REAL: names a real scheme, links a repo, and the code actually uses it
+→ PARTIAL: some of it holds, like real schemes with no code behind them
+→ QUACKERY: quantum in the name and nothing QUACK could find behind it
 
-That's why a real website isn't enough for REAL. The code has to use the scheme, and the site has to name the CA you pasted.
+One rule does a lot of work. If the site never mentions the CA you pasted, the verdict stops at PARTIAL, because linking someone else's real project is the oldest move in this meta. Today it caught two Quantum Resistant Ledger copies pointing at the real QRL site and GitHub.
 
-$QUACK trades on pump.fun. The checker is free and read-only: you never connect a wallet, and every report links its sources. If it gets traction, I'll pay dex and lock my dev supply.
+$QUACK trades on Flap, on BNB Chain.
 
-If a verdict looks wrong to you, reply with the CA. Those are the cases I want.
+It's free and read-only, and each report shows its sources on BscScan or Solscan. If $QUACK finds its people, I'll pay dex, lock my supply and host an X Space on how the rules work.
 
-usequackchecker.fun
+Got a quantum coin you're unsure about? Drop the CA below.
+
+quackcheck.fun
 x.com/UseQuackCheck
 ```
 
-## Variant C – Rak (515 tecken)
+## Variant C – Rak (456 tecken)
 ```text
-Paste a quantum coin's CA. Get REAL, PARTIAL or QUACKERY.
+I built a checker for quantum coins on BNB Chain and Solana.
 
-That's QUACK. It reads the coin's site, its GitHub and Solana, and checks if the post-quantum claims hold: a real scheme named, code that uses it, something live on-chain.
+Paste a CA. QUACK reads the site, the GitHub and the chain, and tells you if the post-quantum claims are REAL, PARTIAL or QUACKERY.
 
-Nothing to connect or sign. Each report shows where it looked, so you can check the check. Signals, not accusations.
+Today's BNB result: 8 quantum coins, 8 QUACKERY.
 
-Once it has real users, dex gets paid and my dev supply is locked.
+No wallet and nothing to sign. Every report shows where it looked. Once it has real users, dex gets paid and my dev supply is locked.
 
-Start with whatever quantum coin you're holding.
+Try one before you buy one.
 
-usequackchecker.fun
+quackcheck.fun
 x.com/UseQuackCheck
 ```
 
