@@ -361,7 +361,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
     <div class="try" id="try">
       <span class="lbl mono">Try</span>
       <button class="chip c-REAL" data-q="B2hcnpjxy68KAmUqZW3ijHfcwmkgkW3i6iEmGZoG5y3x"><i></i>$SQL <span class="t">via pqc.market</span></button>
-      <button class="chip c-QUACKERY" data-q="kQ7vLoHAyf8PMdBY92uZMdnHyioD9kHPj66hJGz9CBD"><i></i>$PQC <span class="t">Post-Quantum Cat</span></button>
+      <button class="chip c-QUACKERY" data-q="0x44B8Cf017F4B80Fc23DDAaeA3749573Ba4475271"><i></i>$QI <span class="t">Quantum Inu · BNB</span></button>
       <button class="chip c-QUACKERY" data-q="https://useqpad.fun"><i></i>q-pad <span class="t">useqpad.fun</span></button>
       <button class="chip c-REAL" data-q="https://github.com/pqcmarket"><i></i>GitHub <span class="t">pqcmarket</span></button>
     </div>
@@ -410,7 +410,7 @@ footer .nfa{width:100%;font-size:10px;color:var(--dim);line-height:1.7}
     <h2>Every quantum coin from today, <em>checked.</em></h2>
     <p class="lede">QUACK scans DexScreener for new quantum-meta coins on Solana and BNB Chain and runs each one through the same five signals as the box above. Refreshed every 15 minutes.</p>
     <div class="tabs" id="tabs">
-      <button class="on" data-f="ALL">All</button><button data-f="REAL">Real</button><button data-f="PARTIAL">Partial</button><button data-f="QUACKERY">Quackery</button>
+      <button class="on" data-f="ALL">All</button><button data-f="REAL">Real</button><button data-f="PARTIAL">Partial</button><button data-f="QUACKERY">Quackery</button><button data-f="solana">SOL</button><button data-f="bsc">BNB</button>
       <span class="note mono" id="tnote"></span>
     </div>
     <div class="tbl" id="tbl"><div class="tbl-empty">Reading today's quantum coins…</div></div>
@@ -899,11 +899,11 @@ $('#plot').addEventListener('click', (e) => { const c = e.target.closest('circle
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawLine, 120) })
 
 function drawTable() {
-  const list = today.coins.filter((c) => filter === 'ALL' || c.verdict === filter)
+  const list = today.coins.filter((c) => filter === 'ALL' || c.verdict === filter || (c.chain || netOf(c.mint)) === filter)
   const shown = showAll ? list : list.slice(0, 12)
   $('#more').hidden = list.length <= 12 || showAll
   $('#more').textContent = `Show all ${list.length}`
-  if (!list.length) { $('#tbl').innerHTML = `<div class="tbl-empty">${today.coins.length ? 'Nothing with this verdict right now.' : 'No quantum coins in this window yet.'}</div>`; return }
+  if (!list.length) { $('#tbl').innerHTML = `<div class="tbl-empty">${today.coins.length ? (filter === 'bsc' || filter === 'solana' ? 'No coins from this chain in the scan right now.' : 'Nothing with this verdict right now.') : 'No quantum coins in this window yet.'}</div>`; return }
   $('#tbl').innerHTML = `<div class="row h"><span>Coin</span><span>Verdict</span><span>Signals</span><span>Quack · est.</span><span>MC</span><span>Age</span><span></span></div>` +
     shown.map((c) => `<div class="row" data-ca="${esc(c.mint)}">
       <div class="coin"><div class="av">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy" onerror="this.remove()">` : initials(c.symbol)}</div><div><b>${netTag(c.chain || netOf(c.mint))}$${esc(c.symbol)} <span style="color:var(--mute);font-weight:500">${esc(c.name)}</span></b><small>${esc(c.headline)}</small></div></div>
